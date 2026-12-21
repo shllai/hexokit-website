@@ -1,14 +1,14 @@
 {
   "tool": "gig",
-  "version": "v0.6.0",
-  "captured_at": "2026-12-20T13:16:07Z",
+  "version": "v0.7.0",
+  "captured_at": "2026-12-21T16:50:27Z",
   "schema_version": 1,
   "root": {
     "name": "gig",
     "path": "gig",
     "short": "Agent CLI roster — which agent plays which role, and how to start it",
     "usage": "gig [flags]",
-    "text": "Agent CLI roster — which agent plays which role, and how to start it.\n\nWith no arguments on a terminal at least 60 columns wide, gig opens a menu for\npicking the role to start. Otherwise, bare gig prints the roster, the same as\ngig who --all; on a terminal too small for the menu it first says what size\nthe menu needs.\n\nFor a known role, gig <role> starts its agent, the same as gig start <role>.\nA shorthand alias such as quick starts the role it names, the same as\ngig start fast; gig alias lists and edits them. Command names take precedence.\nAn unknown first word is a usage error. who, start and run take role names\nonly and refuse an alias with the role it means.\n\ngig completion <shell> prints a script that completes commands, roles, presets,\nCLIs, models and efforts.\n\ngig doctor checks the local setup and explains which preset applies here.\n\ngig is the one place that answers \"which agent CLI, model and effort for this\nrole, here?\" so that tools (fab, hexokit) and people ask the same\nquestion the same way. This build can answer the question (who), start the\nagent for a role (start) or run it headless on a prompt (run), list the agent\nCLIs it knows (clis), authentication readiness (auth), local quota (quota),\nthe models each offers (models) and where each loads\nskills from (skills), manage lifecycle hooks (events) and MCP configs (mcp),\nkeep the presets\nthat assign them to roles (preset), let a tool register the roles it uses\n(role), keep the words that expand in the root shorthand (alias) and the\ncontext hooks that name a preset for where you are (hook).\n\nUsage:\n  gig [flags]\n  gig [command]\n\nAvailable Commands:\n  alias       List, add and remove the words that expand to a role\n  auth        Show authentication readiness for agent CLIs\n  chat        Locate, inspect, export and import the conversations an agent CLI keeps\n  clis        List the agent CLI definitions and where each comes from\n  doctor      Check the local gig setup and explain which preset applies\n  events      Install and inspect agent CLI lifecycle-event hooks\n  hook        List, add and remove the context hooks that name a preset\n  mcp         Install, remove and inspect MCP configs in agent CLIs\n  models      List the models each agent CLI offers and the efforts each accepts\n  preset      List, show and edit presets: which CLI, model and effort each role gets\n  quota       Show local non-secret quota and rate-limit snapshots\n  role        List, register and remove the roles tools define\n  run         Run the agent that plays a role here on a prompt\n  skill       Print the agent usage bundle (static markdown)\n  skills      Show where agent CLIs load skills from\n  start       Start the agent that plays a role here, replacing this process\n  switch      Switch a live chat or exported snapshot to another agent CLI or preset\n  update      Update the gig binary via shll (or Homebrew fallback)\n  who         Print which agent CLI, model and effort plays a role here\n\nFlags:\n  -h, --help      help for gig\n  -v, --version   version for gig\n\nExamples:\n  gig\n  gig review\n  gig review --cli codex -- --resume\n  gig who --all\n\nUse \"gig [command] --help\" for more information about a command.",
+    "text": "Agent CLI roster — which agent plays which role, and how to start it.\n\nWith no arguments on a terminal at least 60 columns wide, gig opens a menu for\npicking the role to start. Otherwise, bare gig prints the roster, the same as\ngig who --all; on a terminal too small for the menu it first says what size\nthe menu needs.\n\nFor a known role, gig <role> starts its agent, the same as gig start <role>.\nA shorthand alias such as quick starts the role it names, the same as\ngig start fast; gig alias lists and edits them. Command names take precedence.\nAn unknown first word is a usage error. who, start and run take role names\nonly and refuse an alias with the role it means.\n\ngig completion <shell> prints a script that completes commands, roles, presets,\nCLIs, models and efforts.\n\ngig doctor checks the local setup and explains which preset applies here.\n\ngig is the one place that answers \"which agent CLI, model and effort for this\nrole, here?\" so that tools (fab, hexokit) and people ask the same\nquestion the same way. This build can answer the question (who), start the\nagent for a role (start) or run it headless on a prompt (run), list the agent\nCLIs it knows (clis), authentication readiness (auth), local quota (quota),\nthe models each offers (models) and where each loads\nskills from (skills), manage lifecycle hooks (hooks) and MCP configs (mcp),\nkeep the presets\nthat assign them to roles (preset), let a tool register the roles it uses\n(role), keep the words that expand in the root shorthand (alias) and the\ncontext providers that name a preset for where you are (context).\n\nUsage:\n  gig [flags]\n  gig [command]\n\nAvailable Commands:\n  alias       List, add and remove the words that expand to a role\n  auth        Show authentication readiness for agent CLIs\n  chat        Locate, inspect, export and import the conversations an agent CLI keeps\n  clis        List the agent CLI definitions and where each comes from\n  context     List, add and remove the context providers that name a preset\n  doctor      Check the local gig setup and explain which preset applies\n  hooks       Install and inspect agent CLI lifecycle hooks\n  mcp         Install, remove and inspect MCP configs in agent CLIs\n  models      List the models each agent CLI offers and the efforts each accepts\n  preset      List, show and edit presets: which CLI, model and effort each role gets\n  quota       Show local non-secret quota and rate-limit snapshots\n  role        List, register and remove the roles tools define\n  run         Run the agent that plays a role here on a prompt\n  skill       Print the agent usage bundle (static markdown)\n  skills      Show where agent CLIs load skills from\n  start       Start the agent that plays a role here, replacing this process\n  switch      Switch a live chat or exported snapshot to another agent CLI or preset\n  update      Update the gig binary via shll (or Homebrew fallback)\n  who         Print which agent CLI, model and effort plays a role here\n\nFlags:\n  -h, --help      help for gig\n  -v, --version   version for gig\n\nExamples:\n  gig\n  gig review\n  gig review --cli codex -- --resume\n  gig who --all\n\nUse \"gig [command] --help\" for more information about a command.",
     "commands": [
       {
         "name": "alias",
@@ -176,83 +176,105 @@
         ]
       },
       {
-        "name": "doctor",
-        "path": "gig doctor",
-        "short": "Check the local gig setup and explain which preset applies",
-        "usage": "gig doctor [flags]",
-        "text": "Run read-only checks on agent executables, environment references and gig\nconfiguration. Missing CLIs that declare install methods include a\n\"gig clis install <cli>\" hint. Each installed CLI's version command is run,\nwith a 2 s budget and never an agent session, and compared with the version its\ndefinition was verified against. An older version stays OK and includes a\n\"gig clis upgrade <cli>\" hint when upgrade methods are declared; a newer or\nunreadable version warns and never fails a check.\nEach installed CLI that holds marked lifecycle-event entries adds an\nevents:<cli> row (OK when current, Warn when stale or dangling; never Fail —\ngig events status is the command that exits 1).\nEach installed CLI used by the active roster that declares auth.check adds a\nnon-fatal auth:<cli> row (OK when ready, Warn with its login command when\nunauthenticated).\nThe Here section shows how gig selected the session preset.\nIf the working directory is unavailable, doctor reports the failure alongside\nthe checks that can run without it.\n\nExit codes: 0 when no check fails, 1 when any check fails, 2 for a usage error.\nBoth text and JSON include the full report when a check fails.\n\nUsage:\n  gig doctor [flags]\n\nFlags:\n  -h, --help   help for doctor\n      --json   print the report as a schema-1 JSON envelope\n\nExamples:\n  gig doctor\n  gig doctor --json",
-        "commands": []
-      },
-      {
-        "name": "events",
-        "path": "gig events",
-        "short": "Install and inspect agent CLI lifecycle-event hooks",
-        "usage": "gig events [flags]",
-        "text": "Install, remove and inspect the lifecycle-event hooks a tool registers in an\nagent CLI's own configuration.\n\nA moment is a point in an agent's turn a CLI can run a command at: session_start,\nturn_start, tool_start, tool_end, waiting, idle, session_end, compact,\nsubagent_start or subagent_end. Each definition maps its own native events onto\nthese moments, and gig writes a command that reports the moment and then always\nexits 0: the CLI's hook payload reaches the command on stdin unchanged, its\noutput is discarded, and it can never inject context, answer a permission or\nblock a tool.\n\ngig events install and gig mcp install are the only gig commands that write into another\ntool's configuration. Every entry they write is marked with the installing tool's\nname, leaves other tools' and the person's entries untouched, and is removed by\ngig events rm or gig mcp rm. An events path may not contain a \"..\" component.\n\nExit codes: 0 success, 1 operational failure, 2 usage error.\n\nUsage:\n  gig events [flags]\n  gig events [command]\n\nAvailable Commands:\n  install     Install a tool's lifecycle hooks into the agent CLIs' configs\n  ls          List the installed CLIs and the lifecycle moments they report\n  rm          Remove a tool's lifecycle hooks from the agent CLIs' configs\n  status      Report which lifecycle hooks are installed, current and runnable\n\nFlags:\n  -h, --help   help for events\n\nExamples:\n  gig events ls\n  gig events status\n  gig events install --by hexokit -- xk agent hook --agent {cli} {moment}\n  gig events rm --by hexokit\n\nUse \"gig events [command] --help\" for more information about a command.",
+        "name": "context",
+        "aliases": [
+          "hook"
+        ],
+        "path": "gig context",
+        "short": "List, add and remove the context providers that name a preset",
+        "usage": "gig context [flags]",
+        "text": "List, add and remove context providers (also reachable via the legacy alias\n\"gig hook\"). A context provider is a command a tool registers that gig runs on\nevery lookup without --preset (gig who, start and run) to ask which preset\napplies here. It is how a caller such as hexokit says \"this tab uses preset X\"\nwithout gig knowing anything about the caller.\n\nA provider lives in ~/.config/gig/context.d/<name>.yaml as\nargv: [command, args...] (legacy ~/.config/gig/hooks.d/<name>.yaml files are\nalso read as a fallback). gig runs it directly (no shell, found on PATH) in the\ncurrent directory with your environment, and writes\n{\"role\": \"<role>\", \"cwd\": \"<directory>\"} and a newline on its stdin. The\nprovider prints one JSON object on stdout:\n{\"preset\": \"<name>\", \"source\": \"<one line for gig who>\"}; printing nothing, or\nno preset, means it has nothing to say. A provider that fails, prints something\nelse, names a preset that is not defined or takes longer than 300 ms is skipped\nwith a warning. Providers run in name order and the first usable answer wins.\n\nExit codes: 0 success, 1 not found, 2 usage error.\n\nUsage:\n  gig context [flags]\n  gig context [command]\n\nAliases:\n  context, hook\n\nAvailable Commands:\n  add         Register a context provider, replacing one of the same name\n  ls          List the registered context providers in the order they run\n  rm          Remove a context provider\n\nFlags:\n  -h, --help   help for context\n\nExamples:\n  gig context ls\n  gig context add hexokit -- xk gig-context\n  gig context rm hexokit\n\nUse \"gig context [command] --help\" for more information about a command.",
         "commands": [
           {
-            "name": "install",
-            "path": "gig events install",
-            "short": "Install a tool's lifecycle hooks into the agent CLIs' configs",
-            "usage": "gig events install --by <tool> [--cli C]... [--dry-run] [--json] -- <argv...> [flags]",
-            "text": "Install the caller's command for every moment of every installed CLI that\nreports lifecycle events, or the CLIs named with --cli (installed or not).\n\nThe argv after -- is substituted per CLI and moment: {cli} is the definition\nname, {moment} the moment, {chat_field}, {mid_turn_sources} and {idle_field}\ncome from the CLI's payload facts. An unknown placeholder or a control character\nin the argv is refused before any file is read. Re-running replaces that tool's\nentries only and never duplicates them; another tool's and the person's entries\nand order are untouched.\n\nThe registration (the argv) is recorded in events.d/<tool>.yaml so status can\ntell current from stale. --dry-run writes neither a config nor the record.\nEach CLI is handled independently; a refusal for one is reported and the others\nproceed.\n\nExit codes: 0 success, 1 a target was refused or a named CLI is unknown or has\nno events, 2 usage error.\n\nUsage:\n  gig events install --by <tool> [--cli C]... [--dry-run] [--json] -- <argv...> [flags]\n\nFlags:\n      --by string         the installing tool's name (required)\n      --cli stringArray   install only into this CLI (repeatable)\n      --dry-run           show what would be written without writing anything\n  -h, --help              help for install\n      --json              print the result as a schema-1 JSON envelope\n\nExamples:\n  gig events install --by hexokit -- xk agent hook --agent {cli} {moment}\n  gig events install --by hexokit --dry-run --cli claude -- my-hook {moment}",
+            "name": "add",
+            "path": "gig context add",
+            "short": "Register a context provider, replacing one of the same name",
+            "usage": "gig context add <name> -- <command> [args...] [flags]",
+            "text": "Register a context provider: write ~/.config/gig/context.d/<name>.yaml,\nreplacing a provider of the same name (and removing any legacy\n~/.config/gig/hooks.d/<name>.yaml duplicate). Everything after -- is the\ncommand and its arguments, stored as given (flags after -- are the provider's,\nnot gig's). gig does not check that the command exists: a missing one is a\nwarning when a lookup tries to run it.\n\nA provider may print {\"builtin\": true, \"source\": \"…\"} to name the built-in\npreset.\n\nExit codes: 0 success, 1 no $HOME, 2 usage error (no name, no command after\n--, an invalid name).\n\nUsage:\n  gig context add <name> -- <command> [args...] [flags]\n\nFlags:\n  -h, --help   help for add\n      --json   print the result as a schema-1 JSON envelope\n\nExamples:\n  gig context add hexokit -- xk gig-context\n  gig context add mine -- /path/to/script --verbose --json",
             "commands": []
           },
           {
             "name": "ls",
-            "path": "gig events ls",
-            "short": "List the installed CLIs and the lifecycle moments they report",
-            "usage": "gig events ls [cli] [flags]",
-            "text": "List the installed agent CLIs that report lifecycle events, in gig clis order,\nwith the installer, config path, moments and the tools whose entries are present.\nWith a CLI name, list that CLI whether or not it is installed; a CLI with no\nevents is a row whose installer is null. An unknown name is exit 1.\n\nExit codes: 0 success, 1 unknown CLI or no $HOME, 2 usage error.\n\nUsage:\n  gig events ls [cli] [flags]\n\nFlags:\n  -h, --help   help for ls\n      --json   print the rows as a schema-1 JSON envelope\n\nExamples:\n  gig events ls\n  gig events ls claude --json",
+            "path": "gig context ls",
+            "short": "List the registered context providers in the order they run",
+            "usage": "gig context ls [flags]",
+            "text": "List the registered context providers in name order, which is the order they\nrun, with the command each one starts. A file that cannot be read is skipped\nwith a warning.\n\nExit codes: 0 success, 1 no $HOME, 2 usage error.\n\nUsage:\n  gig context ls [flags]\n\nFlags:\n  -h, --help   help for ls\n      --json   print the list as a schema-1 JSON envelope\n\nExamples:\n  gig context ls\n  gig context ls --json",
             "commands": []
           },
           {
             "name": "rm",
-            "path": "gig events rm",
-            "short": "Remove a tool's lifecycle hooks from the agent CLIs' configs",
-            "usage": "gig events rm --by <tool> [--cli C]... [--dry-run] [--json] [flags]",
-            "text": "Remove only the entries carrying the tool's mark, leaving other tools' and the\nperson's entries untouched. Removal is not gated on the CLI being installed, so\nit works after the CLI is gone. Without --cli it visits every CLI with events\nand deletes the events.d/<tool>.yaml record; with --cli the record stays.\nA whole file gig owns is deleted and its now-empty parent pruned; a file at\ngig's name that is not owned is left untouched.\n\nExit codes: 0 success, 1 a target was refused, 2 usage error.\n\nUsage:\n  gig events rm --by <tool> [--cli C]... [--dry-run] [--json] [flags]\n\nFlags:\n      --by string         the installing tool's name (required)\n      --cli stringArray   remove only from this CLI (repeatable)\n      --dry-run           show what would be removed without writing anything\n  -h, --help              help for rm\n      --json              print the result as a schema-1 JSON envelope\n\nExamples:\n  gig events rm --by hexokit\n  gig events rm --by hexokit --cli claude --dry-run",
-            "commands": []
-          },
-          {
-            "name": "status",
-            "path": "gig events status",
-            "short": "Report which lifecycle hooks are installed, current and runnable",
-            "usage": "gig events status [flags]",
-            "text": "Report, per CLI and tool, whether the tool's entries are present, current (they\nmatch what install would write now from the recorded argv and the definition)\nand runnable (the recorded command resolves on gig's PATH). A row whose entries\nare present but not current is stale; one whose command no longer resolves is\ndangling. The command exits 1 when an installed CLI has a stale or dangling row.\nReading is fail-open: an unreadable config is a row naming the problem.\n\nExit codes: 0 all current, 1 stale or dangling on an installed CLI, 2 usage error.\n\nUsage:\n  gig events status [flags]\n\nFlags:\n  -h, --help   help for status\n      --json   print the rows as a schema-1 JSON envelope\n\nExamples:\n  gig events status\n  gig events status --json",
+            "path": "gig context rm",
+            "short": "Remove a context provider",
+            "usage": "gig context rm <name> [flags]",
+            "text": "Remove a context provider: delete ~/.config/gig/context.d/<name>.yaml (and\nany legacy ~/.config/gig/hooks.d/<name>.yaml).\n\nExit codes: 0 success, 1 no such hook or no $HOME, 2 usage error.\n\nUsage:\n  gig context rm <name> [flags]\n\nFlags:\n  -h, --help   help for rm\n      --json   print the result as a schema-1 JSON envelope\n\nExamples:\n  gig context rm hexokit\n  gig context rm hexokit --json",
             "commands": []
           }
         ]
       },
       {
-        "name": "hook",
-        "path": "gig hook",
-        "short": "List, add and remove the context hooks that name a preset",
-        "usage": "gig hook [flags]",
-        "text": "List, add and remove context hooks. A hook is a command a tool registers that\ngig runs on every lookup without --preset (gig who, start and run) to ask which\npreset applies here. It is how a caller such as hexokit says \"this tab uses\npreset X\" without gig knowing anything about the caller.\n\nA hook lives in ~/.config/gig/hooks.d/<name>.yaml as argv: [command, args...].\ngig runs it directly (no shell, found on PATH) in the current directory with\nyour environment, and writes {\"role\": \"<role>\", \"cwd\": \"<directory>\"} and a\nnewline on its stdin. The hook prints one JSON object on stdout:\n{\"preset\": \"<name>\", \"source\": \"<one line for gig who>\"}; printing nothing, or\nno preset, means it has nothing to say. A hook that fails, prints something\nelse, names a preset that is not defined or takes longer than 300 ms is skipped\nwith a warning. Hooks run in name order and the first usable answer wins.\n\nExit codes: 0 success, 1 not found, 2 usage error.\n\nUsage:\n  gig hook [flags]\n  gig hook [command]\n\nAvailable Commands:\n  add         Register a hook, replacing one of the same name\n  ls          List the registered hooks in the order they run\n  rm          Remove a hook\n\nFlags:\n  -h, --help   help for hook\n\nExamples:\n  gig hook ls\n  gig hook add hexokit -- xk gig-context\n  gig hook rm hexokit\n\nUse \"gig hook [command] --help\" for more information about a command.",
+        "name": "doctor",
+        "path": "gig doctor",
+        "short": "Check the local gig setup and explain which preset applies",
+        "usage": "gig doctor [flags]",
+        "text": "Run read-only checks on agent executables, environment references and gig\nconfiguration. Missing CLIs that declare install methods include a\n\"gig clis install <cli>\" hint. Each installed CLI's version command is run,\nwith a 2 s budget and never an agent session, and compared with the version its\ndefinition was verified against. An older version stays OK and includes a\n\"gig clis upgrade <cli>\" hint when upgrade methods are declared; a newer or\nunreadable version warns and never fails a check.\nEach installed CLI that holds marked lifecycle-hook entries adds a\nhooks:<cli> row (OK when current, Warn when stale or dangling; never Fail —\ngig hooks status is the command that exits 1).\nEach installed CLI used by the active roster that declares auth.check adds a\nnon-fatal auth:<cli> row (OK when ready, Warn with its login command when\nunauthenticated).\nThe Here section shows how gig selected the session preset.\nIf the working directory is unavailable, doctor reports the failure alongside\nthe checks that can run without it.\n\nExit codes: 0 when no check fails, 1 when any check fails, 2 for a usage error.\nBoth text and JSON include the full report when a check fails.\n\nUsage:\n  gig doctor [flags]\n\nFlags:\n  -h, --help   help for doctor\n      --json   print the report as a schema-1 JSON envelope\n\nExamples:\n  gig doctor\n  gig doctor --json",
+        "commands": []
+      },
+      {
+        "name": "hooks",
+        "aliases": [
+          "events"
+        ],
+        "path": "gig hooks",
+        "short": "Install and inspect agent CLI lifecycle hooks",
+        "usage": "gig hooks [flags]",
+        "text": "Install, remove and inspect the lifecycle hooks a tool registers in an agent\nCLI's own configuration (also reachable via the legacy alias \"gig events\").\n\nA moment is a point in an agent's turn a CLI can run a command at: session_start,\nturn_start, tool_start, tool_end, waiting, idle, session_end, compact,\nsubagent_start or subagent_end. Each definition maps its own native events onto\nthese moments, and gig writes a command that reports the moment and then always\nexits 0: the CLI's hook payload reaches the command on stdin unchanged, its\noutput is discarded, and it can never inject context, answer a permission or\nblock a tool.\n\ngig hooks install and gig mcp install are the only gig commands that write into\nanother tool's configuration. Every entry they write is marked with the\ninstalling tool's name, leaves other tools' and the person's entries untouched,\nand is removed by gig hooks rm or gig mcp rm. An events path may not contain a\n\"..\" component.\n\nExit codes: 0 success, 1 operational failure, 2 usage error.\n\nUsage:\n  gig hooks [flags]\n  gig hooks [command]\n\nAliases:\n  hooks, events\n\nAvailable Commands:\n  install     Install gig's lifecycle relay hooks (or a tool's hooks) into agent CLI configs\n  ls          List the installed CLIs and the lifecycle moments they report\n  rm          Remove gig's (or a tool's) lifecycle hooks from the agent CLIs' configs\n  status      Report which lifecycle hooks are installed, current and runnable\n  subscribe   Subscribe a tool to gig's normalized lifecycle event stream\n  unsubscribe Remove a tool's lifecycle event subscription\n\nFlags:\n  -h, --help   help for hooks\n\nExamples:\n  gig hooks ls\n  gig hooks status\n  gig hooks install --by hexokit -- xk agent hook --agent {cli} {moment}\n  gig hooks rm --by hexokit\n\nUse \"gig hooks [command] --help\" for more information about a command.",
         "commands": [
           {
-            "name": "add",
-            "path": "gig hook add",
-            "short": "Register a hook, replacing one of the same name",
-            "usage": "gig hook add <name> -- <command> [args...] [flags]",
-            "text": "Register a hook: write ~/.config/gig/hooks.d/<name>.yaml, replacing a hook of\nthe same name. Everything after -- is the command and its arguments, stored as\ngiven (flags after -- are the hook's, not gig's). gig does not check that the\ncommand exists: a missing one is a warning when a lookup tries to run it.\n\nA hook may print {\"builtin\": true, \"source\": \"…\"} to name the built-in preset.\n\nExit codes: 0 success, 1 no $HOME, 2 usage error (no name, no command after\n--, an invalid name).\n\nUsage:\n  gig hook add <name> -- <command> [args...] [flags]\n\nFlags:\n  -h, --help   help for add\n      --json   print the result as a schema-1 JSON envelope\n\nExamples:\n  gig hook add hexokit -- xk gig-context\n  gig hook add mine -- /path/to/script --verbose --json",
+            "name": "install",
+            "path": "gig hooks install",
+            "short": "Install gig's lifecycle relay hooks (or a tool's hooks) into agent CLI configs",
+            "usage": "gig hooks install [--cli C]... [--adopt <tool>]... [--dry-run] [--json] [flags]",
+            "text": "Install gig's own lifecycle relay hooks into every installed CLI that reports\nlifecycle events (or the CLIs named with --cli), so subscribers registered via\n'gig hooks subscribe' receive normalized events without editing agent configs.\n\nWith --adopt <tool> (repeatable), legacy entries marked with gig-events:<tool>\nare removed atomically alongside installing gig-events:gig, transferring Codex\nconfig_flag ownership when held and removing events.d/<tool>.yaml once all CLIs\nare adopted.\n\nLegacy direct mode (--by <tool> -- <argv...>) continues installing <tool>'s\ncommand directly into agent configs with placeholder substitution.\n\nExit codes: 0 success, 1 a target was refused or a named CLI is unknown or has\nno events, 2 usage error.\n\nUsage:\n  gig hooks install [--cli C]... [--adopt <tool>]... [--dry-run] [--json] [flags]\n\nFlags:\n      --adopt stringArray   adopt and remove legacy gig-events:<tool> entries (repeatable)\n      --by string           legacy direct install: the installing tool's name\n      --cli stringArray     install only into this CLI (repeatable)\n      --dry-run             show what would be written without writing anything\n  -h, --help                help for install\n      --json                print the result as a schema-1 JSON envelope\n\nExamples:\n  gig hooks install\n  gig hooks install --adopt hexokit\n  gig hooks install --by hexokit -- xk agent hook --agent {cli} {moment}",
             "commands": []
           },
           {
             "name": "ls",
-            "path": "gig hook ls",
-            "short": "List the registered hooks in the order they run",
-            "usage": "gig hook ls [flags]",
-            "text": "List the registered hooks in name order, which is the order they run, with the\ncommand each one starts. A file that cannot be read is skipped with a warning.\n\nExit codes: 0 success, 1 no $HOME, 2 usage error.\n\nUsage:\n  gig hook ls [flags]\n\nFlags:\n  -h, --help   help for ls\n      --json   print the list as a schema-1 JSON envelope\n\nExamples:\n  gig hook ls\n  gig hook ls --json",
+            "path": "gig hooks ls",
+            "short": "List the installed CLIs and the lifecycle moments they report",
+            "usage": "gig hooks ls [cli] [flags]",
+            "text": "List the installed agent CLIs that report lifecycle events, in gig clis order,\nwith the installer, config path, moments and the tools whose entries are present.\nWith a CLI name, list that CLI whether or not it is installed; a CLI with no\nevents is a row whose installer is null. An unknown name is exit 1.\n\nExit codes: 0 success, 1 unknown CLI or no $HOME, 2 usage error.\n\nUsage:\n  gig hooks ls [cli] [flags]\n\nFlags:\n  -h, --help   help for ls\n      --json   print the rows as a schema-1 JSON envelope\n\nExamples:\n  gig hooks ls\n  gig hooks ls claude --json",
             "commands": []
           },
           {
             "name": "rm",
-            "path": "gig hook rm",
-            "short": "Remove a hook",
-            "usage": "gig hook rm <name> [flags]",
-            "text": "Remove a hook: delete ~/.config/gig/hooks.d/<name>.yaml.\n\nExit codes: 0 success, 1 no such hook or no $HOME, 2 usage error.\n\nUsage:\n  gig hook rm <name> [flags]\n\nFlags:\n  -h, --help   help for rm\n      --json   print the result as a schema-1 JSON envelope\n\nExamples:\n  gig hook rm hexokit\n  gig hook rm hexokit --json",
+            "path": "gig hooks rm",
+            "short": "Remove gig's (or a tool's) lifecycle hooks from the agent CLIs' configs",
+            "usage": "gig hooks rm [--by <tool>] [--cli C]... [--dry-run] [--json] [flags]",
+            "text": "Remove only the entries carrying the tool's mark (defaulting to gig's own\nrelay hooks when --by is omitted), leaving other tools' and the person's entries\nuntouched. Removal is not gated on the CLI being installed, so it works after\nthe CLI is gone. Without --cli it visits every CLI with events and deletes the\nevents.d/<tool>.yaml record; with --cli the record stays. A whole file gig owns\nis deleted and its now-empty parent pruned; a file at gig's name that is not\nowned is left untouched.\n\nExit codes: 0 success, 1 a target was refused, 2 usage error.\n\nUsage:\n  gig hooks rm [--by <tool>] [--cli C]... [--dry-run] [--json] [flags]\n\nFlags:\n      --by string         the installing tool's name (required)\n      --cli stringArray   remove only from this CLI (repeatable)\n      --dry-run           show what would be removed without writing anything\n  -h, --help              help for rm\n      --json              print the result as a schema-1 JSON envelope\n\nExamples:\n  gig hooks rm\n  gig hooks rm --by hexokit\n  gig hooks rm --by hexokit --cli claude --dry-run",
+            "commands": []
+          },
+          {
+            "name": "status",
+            "path": "gig hooks status",
+            "short": "Report which lifecycle hooks are installed, current and runnable",
+            "usage": "gig hooks status [flags]",
+            "text": "Report, per CLI and tool, whether the tool's entries are present, current (they\nmatch what install would write now from the recorded argv and the definition)\nand runnable (the recorded command resolves on gig's PATH). A row whose entries\nare present but not current is stale; one whose command no longer resolves is\ndangling. The command exits 1 when an installed CLI has a stale or dangling row.\nReading is fail-open: an unreadable config is a row naming the problem.\n\nExit codes: 0 all current, 1 stale or dangling on an installed CLI, 2 usage error.\n\nUsage:\n  gig hooks status [flags]\n\nFlags:\n  -h, --help   help for status\n      --json   print the rows as a schema-1 JSON envelope\n\nExamples:\n  gig hooks status\n  gig hooks status --json",
+            "commands": []
+          },
+          {
+            "name": "subscribe",
+            "path": "gig hooks subscribe",
+            "short": "Subscribe a tool to gig's normalized lifecycle event stream",
+            "usage": "gig hooks subscribe --by <tool> [--moments m1,m2] [--cli C]... [--json] -- <argv...> [flags]",
+            "text": "Register a subscriber under ~/.config/gig/subscribers.d/<tool>.yaml to receive\nnormalized schema-1 JSON lifecycle events on stdin whenever gig's relay hook\nfires. Managing subscribers never modifies any agent CLI configuration.\n\nExit codes: 0 success, 1 operational failure, 2 usage error.\n\nUsage:\n  gig hooks subscribe --by <tool> [--moments m1,m2] [--cli C]... [--json] -- <argv...> [flags]\n\nFlags:\n      --by string             the subscribing tool's name (required)\n      --cli stringArray       CLIs to receive events from (repeatable)\n  -h, --help                  help for subscribe\n      --json                  print the result as a schema-1 JSON envelope\n      --moments stringArray   moments to receive (comma-separated or repeatable)\n\nExamples:\n  gig hooks subscribe --by hexokit -- xk agent hook --gig-event\n  gig hooks subscribe --by tu --moments turn_start,idle --cli claude -- tu hook",
+            "commands": []
+          },
+          {
+            "name": "unsubscribe",
+            "path": "gig hooks unsubscribe",
+            "short": "Remove a tool's lifecycle event subscription",
+            "usage": "gig hooks unsubscribe --by <tool> [--json] [flags]",
+            "text": "Delete ~/.config/gig/subscribers.d/<tool>.yaml without modifying any agent\nCLI configuration. Exits 1 if <tool> is not subscribed.\n\nExit codes: 0 success, 1 not subscribed or operational failure, 2 usage error.\n\nUsage:\n  gig hooks unsubscribe --by <tool> [--json] [flags]\n\nFlags:\n      --by string   the subscribing tool's name (required)\n  -h, --help        help for unsubscribe\n      --json        print the result as a schema-1 JSON envelope\n\nExamples:\n  gig hooks unsubscribe --by hexokit",
             "commands": []
           }
         ]
