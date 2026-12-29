@@ -1,7 +1,7 @@
 {
   "tool": "hexokit",
-  "version": "v4.0.26",
-  "captured_at": "2026-12-28T17:44:01Z",
+  "version": "v4.0.27",
+  "captured_at": "2026-12-29T15:45:16Z",
   "schema_version": 1,
   "root": {
     "name": "hexokit",
@@ -892,7 +892,7 @@
                 "path": "hexokit operator autopilot queue",
                 "short": "Persist pending attempts in state.yaml from JSON entries on stdin",
                 "usage": "hexokit operator autopilot queue [--mode <mode>] [--group <name>] [--dry-run] [--all] [--json] < entries.json [flags]",
-                "text": "Usage:\n  hexokit operator autopilot queue [--mode <mode>] [--group <name>] [--dry-run] [--all] [--json] < entries.json [flags]\n\nFlags:\n      --all[=true|false]       show every list entry (default: 20 per human list; JSON is always complete)\n      --dry-run[=true|false]   validate and report without writing\n      --group string           tmux session every item spawns into (created when absent, joined when present; a valid new session name not starting with _rk-)\n      --json[=true|false]      emit the machine-readable envelope (exactly one JSON document on stdout)\n      --mode string            merge mode: cherry-pick-ladder, stacked-prs, merge-auto (default: the operator.merge_mode setting, else cherry-pick-ladder)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n  -L, --server string        tmux workspace (required for mutations outside a workspace pane; status defaults to all workspaces)\n",
+                "text": "Usage:\n  hexokit operator autopilot queue [--mode <mode>] [--group <name>] [--dry-run] [--all] [--json] < entries.json [flags]\n\nFlags:\n      --all[=true|false]       show every list entry (default: 20 per human list; JSON is always complete)\n      --dry-run[=true|false]   validate and report without writing\n      --group string           tmux session every item spawns into (created when absent, joined when present; a valid new session name not starting with _rk-)\n      --json[=true|false]      emit the machine-readable envelope (exactly one JSON document on stdout)\n      --mode string            merge mode: cherry-pick-ladder, stacked-prs, merge-auto, integration-branch (default: the operator.merge_mode setting, else cherry-pick-ladder)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n  -L, --server string        tmux workspace (required for mutations outside a workspace pane; status defaults to all workspaces)\n",
                 "commands": []
               },
               {
@@ -1082,7 +1082,7 @@
         "path": "hexokit plan",
         "short": "Inspect and manage Linear-backed Plan Machine graphs",
         "usage": "hexokit plan",
-        "text": "Usage:\n  hexokit plan [command]\n\nAvailable Commands:\n  answer      Answer a decision or gate and release what waits on it\n  auth        Inspect or manage the Linear API key (env or 0600 state-home fallback)\n  bind        Bind a HexoKit workspace (@rk_srv_plan_project) to a Linear Project\n  chart       Open the agent tab that works an issue through with you, or focus it\n  clear       Step through what the plan is waiting on you for, one card at a time\n  frontier    List the Human Frontier (HITLs) and AI Frontier (dispatchable now)\n  inbox       List what the plan is waiting on a human for, ranked by what it unlocks\n  init        Ensure the Linear team has Needs Input state and kind label group\n  issue       Inspect and mutate individual plan issues and blocks edges\n  list        List accessible Linear projects and their bound HexoKit workspaces\n  map         Maintain the Linear Project Overview Map (Project.content)\n  policy      Inspect or update a Linear Project's ## Policy\n  propose     Propose a new issue (strictly in Backlog) with optional parent and block edges\n  reject      Reject a gate or drop a decision with a canonical ## Result reason\n  result      Post a canonical `## Result` handoff comment on an issue\n  retry       Retry an escalated, drifted, or stuck AI issue by moving it back to Ready\n  show        Show a Linear plan's policy and computed state-machine buckets\n  tick        Run one deterministic state-machine pass (reconcile -> promote -> dispatch)\n  unbind      Clear @rk_srv_plan_project on the target workspace\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan [command] --help\" for more information about a command.\n",
+        "text": "Usage:\n  hexokit plan [command]\n\nAvailable Commands:\n  answer      Answer a decision or gate and release what waits on it\n  auth        Inspect or manage Linear credentials (OAuth 2.0 PKCE, env, or 0600 key file)\n  bind        Bind a HexoKit workspace (@rk_srv_plan_project) to a Linear Project\n  chart       Open the agent tab that works an issue through with you, or focus it\n  clear       Step through what the plan is waiting on you for, one card at a time\n  frontier    List the Human Frontier (HITLs) and AI Frontier (dispatchable now)\n  inbox       List what the plan is waiting on a human for, ranked by what it unlocks\n  init        Ensure the Linear team has Needs Input state and kind label group\n  issue       Inspect and mutate individual plan issues and blocks edges\n  list        List accessible Linear projects and their bound HexoKit workspaces\n  map         Maintain the Linear Project Overview Map (Project.content)\n  policy      Inspect or update a Linear Project's ## Policy\n  propose     Propose a new issue (strictly in Backlog) with optional parent and block edges\n  reject      Reject a gate or drop a decision with a canonical ## Result reason\n  result      Post a canonical `## Result` handoff comment on an issue\n  retry       Retry an escalated, drifted, or stuck AI issue by moving it back to Ready\n  show        Show a Linear plan's policy and computed state-machine buckets\n  tick        Run one deterministic state-machine pass (reconcile -> promote -> dispatch)\n  unbind      Clear @rk_srv_plan_project on the target workspace\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan [command] --help\" for more information about a command.\n",
         "commands": [
           {
             "name": "answer",
@@ -1095,22 +1095,30 @@
           {
             "name": "auth",
             "path": "hexokit plan auth",
-            "short": "Inspect or manage the Linear API key (env or 0600 state-home fallback)",
+            "short": "Inspect or manage Linear credentials (OAuth 2.0 PKCE, env, or 0600 key file)",
             "usage": "hexokit plan auth [flags]",
-            "text": "Usage:\n  hexokit plan auth [flags]\n  hexokit plan auth [command]\n\nAvailable Commands:\n  clear       Remove the state-home Linear API key fallback file\n  set         Write Linear API key to the 0600 state-home fallback file\n  status      Show Linear API key source without printing the secret\n\nFlags:\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan auth [command] --help\" for more information about a command.\n",
+            "text": "Usage:\n  hexokit plan auth [flags]\n  hexokit plan auth [command]\n\nAvailable Commands:\n  clear       Remove stored Linear OAuth and Personal API key files from state home\n  login       Authenticate with Linear via OAuth 2.0 PKCE loopback browser flow\n  set         Write Linear Personal API key to the 0600 state-home fallback file\n  status      Show active Linear auth source and metadata without printing secrets\n\nFlags:\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan auth [command] --help\" for more information about a command.\n",
             "commands": [
               {
                 "name": "clear",
                 "path": "hexokit plan auth clear",
-                "short": "Remove the state-home Linear API key fallback file",
+                "short": "Remove stored Linear OAuth and Personal API key files from state home",
                 "usage": "hexokit plan auth clear [flags]",
                 "text": "Usage:\n  hexokit plan auth clear [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
+                "name": "login",
+                "path": "hexokit plan auth login",
+                "short": "Authenticate with Linear via OAuth 2.0 PKCE loopback browser flow",
+                "usage": "hexokit plan auth login [flags]",
+                "text": "Usage:\n  hexokit plan auth login [flags]\n\nFlags:\n      --client-id string          Linear OAuth 2.0 application client_id (overrides LINEAR_OAUTH_CLIENT_ID and linear.oauth_client_id)\n      --json[=true|false]         Emit JSON envelope\n      --no-browser[=true|false]   Print the authorization URL without opening a browser\n      --port int                  Loopback callback port (default: ephemeral free port)\n      --redirect-uri string       Explicit loopback redirect URI for org apps with a fixed registered callback (e.g. http://127.0.0.1:18492/callback)\n      --timeout duration          Maximum time to wait for the OAuth callback (default 3m0s)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "commands": []
+              },
+              {
                 "name": "set",
                 "path": "hexokit plan auth set",
-                "short": "Write Linear API key to the 0600 state-home fallback file",
+                "short": "Write Linear Personal API key to the 0600 state-home fallback file",
                 "usage": "hexokit plan auth set <api-key | -> [flags]",
                 "text": "Usage:\n  hexokit plan auth set <api-key | -> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
@@ -1118,7 +1126,7 @@
               {
                 "name": "status",
                 "path": "hexokit plan auth status",
-                "short": "Show Linear API key source without printing the secret",
+                "short": "Show active Linear auth source and metadata without printing secrets",
                 "usage": "hexokit plan auth status [flags]",
                 "text": "Usage:\n  hexokit plan auth status [flags]\n\nFlags:\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
