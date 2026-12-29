@@ -28,7 +28,7 @@ Grammar: `hop <selection> <action>`. `<selection>` = a repo name (case-insensiti
 | `hop <name> <tool> [args]` | Run any PATH binary / alias / function with cwd = the repo — **shell-only**. |
 | `hop <sel> pull` / `push` / `sync` | Batch git over `<sel>` (repo / `repo/wt` / group / `--all`). `sync` = auto-commit dirty + `pull --rebase` + `push`. |
 | `hop ls [--json] [--trees]` | List the registry. `--json` emits `{name,path,url,group}` per repo; `--trees` adds worktree state. |
-| `hop clone [<name>\|<url>\|--all]` | Clone a registered repo, an ad-hoc URL (auto-registers), or every missing repo. |
+| `hop clone [<name>\|<group>\|<url>\|--all]` | Clone a registered repo, every missing repo in a group, an ad-hoc URL (auto-registers; `--group` is URL-only), or every missing repo (`--all`). |
 | `hop add <dir> [-r] [-p] [-g <group>]` | Register on-disk repos (`-r` walks a tree, `-p` previews, `-g` forces a group). |
 | `hop rm [<name>] [--dry-run] [--stale]` | Remove a repo from `hop.yaml`. `--dry-run` previews without writing. |
 | `hop config init\|where\|print` | Bootstrap / locate / print `hop.yaml`. |
@@ -69,8 +69,8 @@ Grammar: `hop <selection> <action>`. `<selection>` = a repo name (case-insensiti
 - **No-TTY paths exit 3, not 130.** Bare `hop`, ambiguous/zero-match names, and `hop rm`/`hop clone` with no name
   reach fzf; with no terminal they fail fast with exit **3** and an actionable hint — they do not hang and are not
   "cancelled". A **unique substring match short-circuits before the TTY guard**, so an unambiguous name resolves with no terminal.
-- **Substring match is on the repo NAME only** — not URL, not path, not group. `hop web` matches `webapp`.
-  Cross-group name collisions render as `name [group]` in the picker.
+- **Match is on the repo NAME only** — not URL, not path, not group. A unique case-sensitive exact name wins over substring matches (`hop hexokit` resolves `hexokit` even when `hexokit-website` exists); otherwise case-insensitive substring applies (`hop web` matches `webapp`). Cross-group name collisions render as `name [group]` in the picker.
+- **`hop clone <group>` vs `--group`**: to clone every missing repo in a group, pass the group name positionally (`hop clone shllai` — exact, case-sensitive; takes precedence over repo names; prints nothing to stdout). `--group` is only valid with `hop clone <url>` and exits **2** on non-URL forms.
 - **hop is stateless** — every invocation re-reads `hop.yaml` and re-checks disk (no cache, no daemon), so retries are safe.
 - **Set `HOP_WRAPPER=1`** (the shim does automatically) to suppress the "install the shim" hint text on shell-only forms; the exit code stays 2.
 - **`hop rm <name>` performs no confirmation prompt** — use `--dry-run` to preview (`would remove: <url>`, writes nothing, exit 0).

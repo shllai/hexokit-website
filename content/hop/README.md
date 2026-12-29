@@ -176,7 +176,7 @@ hop work sync                  # `git pull --rebase` then `git push` for every r
 hop --all sync                 # same, every repo
 ```
 
-Each command emits a per-repo `✓` / `✗` / `skip` line on stderr and a final `summary: pulled=N skipped=M failed=K`. `sync` skips the push when rebase hits a conflict and prints a `git -C <path> rebase --continue` hint. Uncloned repos are silently skipped — `hop --all clone` first if you want to materialize them. A plural selection (`--all` or a group) accepts only these batch verbs.
+Each command emits a per-repo `✓` / `✗` / `skip` line on stderr and a final `summary: pulled=N skipped=M failed=K`. `sync` skips the push when rebase hits a conflict and prints a `git -C <path> rebase --continue` hint. Uncloned repos are silently skipped — run `hop clone <group>` or `hop clone --all` first if you want to materialize them. A plural selection (`--all` or a group) accepts only these batch verbs.
 
 ## Grammar at a glance
 
@@ -227,7 +227,7 @@ A flat list (`default` above) uses convention: each URL lands at `<code_root>/<o
 
 - **`hop <name>`, `hop <name> <cmd>`, and `h <name>` need the shell shim.** A binary can't change its parent shell's cwd, nor run a command in it — that's the same Unix constraint wt hits with its "Open here" menu option. Without the shim, the binary prints a hint pointing at `eval "$(hop shell-init zsh)"` or the workaround `cd "$(command hop <name> where)"`.
 - **Running commands in a repo is shim-only.** The shim cd's into the repo and runs your action in the parent shell — so PATH binaries *and* your shell aliases/functions resolve. In scripts and CI that bypass the shim, resolve the path yourself with `command hop <name> where` (handled directly by the binary) and run the tool from there.
-- **Substring match is on the repo name only.** Not URL, not path, not group. `hop web` matches `webapp` but not the URL `git@github.com:org/webapp.git`. When two repos in different groups share a name, the picker shows `name [group]` to disambiguate.
+- **Match is on the repo name only.** Not URL, not path, not group. A unique exact repo name wins over substring matches (`hop hexokit` matches `hexokit` even when `hexokit-website` exists); otherwise substring matching applies (`hop web` matches `webapp` but not the URL `git@github.com:org/webapp.git`). When two repos in different groups share a name, the picker shows `name [group]` to disambiguate.
 - **No `--force` on the `push` / `sync` batch verbs.** Intentional — for nuanced single-repo cases, reach for `hop <name> git push --force` and you'll get the full git output. The batch verbs stay safe by default.
 - **`hop <name> cursor` / `code` need a trailing `.`** — e.g. `hop dotfiles cursor .`. Not a hop quirk: both editors take `[paths...]` as positional args and, when invoked with none, restore the previously open folder instead of opening the cwd. The `.` is what tells them "open *this* directory." Tools that operate on cwd by default (`git status`, `terraform plan`, `ls`, `npm test`) don't need it.
 - **The `<name>/<wt>` suffix needs `wt` on `PATH`.** Hop shells out to `wt list --json` to resolve the worktree name (no state cached in `hop.yaml` — worktrees are wt's domain). Bare `hop <name>` queries never invoke wt. wt is not installed automatically — install it via [shll.ai](https://shll.ai) (`shll install wt`, or `curl -fsSL https://shll.ai/install | sh -s -- wt` if you don't have `shll`) or build from source.
