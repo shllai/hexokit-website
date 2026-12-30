@@ -69,7 +69,7 @@ The bootstrap records trust explicitly for Homebrew's third-party formula checks
 shll install
 ```
 
-Iterates the hardcoded roster — `hexokit`, `rk-desktop`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop` — and, for each brew-managed tool you don't already have, records per-formula Homebrew trust (`brew trust --formula sahil87/tap/<formula>`) **before** running `brew install sahil87/tap/<formula>`. On Homebrew 6.0+ trust is a hard install requirement, so trusting first is what lets the install proceed; `brew trust` is idempotent, so re-runs stay clean. Already-installed tools are skipped silently. It is **idempotent** — safe to re-run; a second run picks up only tools added since the first.
+Iterates the hardcoded roster — `hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop` — plus managed custom `shllai/tmux` and managed `shllai/gmux` (`gmux` + `gmuxd`), downloading SHA256-verified GitHub Release archives into `${XDG_DATA_HOME:-$HOME/.local/share}/shll/` (`SHLL_HOME` override) with zero Homebrew or `sudo` required. `grid`, `gmux`, and `gmuxd` are provisioned even on existing installs without touching stable `hexokit`, `tmux`, or prior legacy installs. Already-installed tools are skipped silently. It is **idempotent** — safe to re-run; a second run picks up only tools added since the first.
 
 `shll install` delegates the HexoKit desktop app to `rk desktop install` after the Homebrew installs. It checks that `rk` is available and that the platform supports the desktop app. If either check fails, it prints a skip note.
 
@@ -164,12 +164,13 @@ eval "$(shll shell-init zsh)"   # in ~/.zshrc
 eval "$(shll shell-init bash)"  # in ~/.bashrc
 ```
 
-The output is the concatenation, in roster order (`hexokit`, `rk-desktop`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`), of every installed shll tool's own `shell-init`. What each tool contributes:
+The output is the concatenation, in roster order (`hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`), of every installed shll tool's own `shell-init`. What each tool contributes:
 
 | Tool | What it adds to your shell |
 |------|----------------------------|
 | `hexokit` | completion; keeps the tmux guard shim (`~/.local/share/rk/shims`) first on `PATH` |
 | `rk-desktop` | — (no shell integration; the desktop app) |
+| `grid` | — (no shell integration) |
 | `fab-kit` | completion |
 | `gig` | — (no shell integration) |
 | `wt`  | `wt` shell function wrapper (so the "Open here" menu option can `cd` your shell), completion |
