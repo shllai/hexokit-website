@@ -1,7 +1,7 @@
 {
   "tool": "hexokit",
-  "version": "v4.0.27",
-  "captured_at": "2026-12-29T15:45:16Z",
+  "version": "v4.0.29",
+  "captured_at": "2026-12-30T15:03:58Z",
   "schema_version": 1,
   "root": {
     "name": "hexokit",
@@ -1082,53 +1082,53 @@
         "path": "hexokit plan",
         "short": "Inspect and manage Linear-backed Plan Machine graphs",
         "usage": "hexokit plan",
-        "text": "Usage:\n  hexokit plan [command]\n\nAvailable Commands:\n  answer      Answer a decision or gate and release what waits on it\n  auth        Inspect or manage Linear credentials (OAuth 2.0 PKCE, env, or 0600 key file)\n  bind        Bind a HexoKit workspace (@rk_srv_plan_project) to a Linear Project\n  chart       Open the agent tab that works an issue through with you, or focus it\n  clear       Step through what the plan is waiting on you for, one card at a time\n  frontier    List the Human Frontier (HITLs) and AI Frontier (dispatchable now)\n  inbox       List what the plan is waiting on a human for, ranked by what it unlocks\n  init        Ensure the Linear team has Needs Input state and kind label group\n  issue       Inspect and mutate individual plan issues and blocks edges\n  list        List accessible Linear projects and their bound HexoKit workspaces\n  map         Maintain the Linear Project Overview Map (Project.content)\n  policy      Inspect or update a Linear Project's ## Policy\n  propose     Propose a new issue (strictly in Backlog) with optional parent and block edges\n  reject      Reject a gate or drop a decision with a canonical ## Result reason\n  result      Post a canonical `## Result` handoff comment on an issue\n  retry       Retry an escalated, drifted, or stuck AI issue by moving it back to Ready\n  show        Show a Linear plan's policy and computed state-machine buckets\n  tick        Run one deterministic state-machine pass (reconcile -> promote -> dispatch)\n  unbind      Clear @rk_srv_plan_project on the target workspace\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan [command] --help\" for more information about a command.\n",
+        "text": "Usage:\n  hexokit plan [command]\n\nAvailable Commands:\n  answer      Answer a decision or gate and release what waits on it\n  auth        Inspect or manage Linear credentials (multi-account OAuth 2.0 PKCE, env, or 0600 key file)\n  bind        Bind a HexoKit workspace (@rk_srv_plan_project) to a Linear Project\n  chart       Open the agent tab that works an issue through with you, or focus it\n  clear       Step through what the plan is waiting on you for, one card at a time\n  frontier    List the Human Frontier (HITLs) and AI Frontier (dispatchable now)\n  inbox       List what the plan is waiting on a human for, ranked by what it unlocks\n  init        Ensure the Linear team has Needs Input state and kind label group\n  issue       Inspect and mutate individual plan issues and blocks edges\n  link        Attach the `plan` project label to a Linear project so it appears in HexoKit\n  list        List linked HexoKit plans (bound or carrying the `plan` label) across connected orgs\n  map         Maintain the Linear Project Overview Map (Project.content)\n  policy      Inspect or update a Linear Project's ## Policy\n  propose     Propose a new issue (strictly in Backlog) with optional parent and block edges\n  reject      Reject a gate or drop a decision with a canonical ## Result reason\n  result      Post a canonical `## Result` handoff comment on an issue\n  retry       Retry an escalated, drifted, or stuck AI issue by moving it back to Ready\n  show        Show a Linear plan's policy and computed state-machine buckets\n  tick        Run one deterministic state-machine pass (reconcile -> promote -> dispatch)\n  unbind      Clear @rk_srv_plan_project on the target workspace\n  unlink      Remove the `plan` project label from a Linear project\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan [command] --help\" for more information about a command.\n",
         "commands": [
           {
             "name": "answer",
             "path": "hexokit plan answer",
             "short": "Answer a decision or gate and release what waits on it",
             "usage": "hexokit plan answer <issue-key> [<text | ->] [flags]",
-            "text": "Usage:\n  hexokit plan answer <issue-key> [<text | ->] [flags]\n\nExamples:\n  xk plan answer SHL-105 \"Ship both\"\n  xk plan answer SHL-105 --option 1\n  xk plan answer SHL-105 - < answer.md\n\nFlags:\n      --gist string         One line recorded in the plan's Decisions map\n      --json[=true|false]   Emit JSON envelope\n      --option int          Answer with the card's nth option\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan answer <issue-key> [<text | ->] [flags]\n\nExamples:\n  xk plan answer SHL-105 \"Ship both\"\n  xk plan answer SHL-105 --option 1\n  xk plan answer SHL-105 - < answer.md\n\nFlags:\n      --account string      Target connected Linear org slug\n      --gist string         One line recorded in the plan's Decisions map\n      --json[=true|false]   Emit JSON envelope\n      --option int          Answer with the card's nth option\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
             "name": "auth",
             "path": "hexokit plan auth",
-            "short": "Inspect or manage Linear credentials (OAuth 2.0 PKCE, env, or 0600 key file)",
+            "short": "Inspect or manage Linear credentials (multi-account OAuth 2.0 PKCE, env, or 0600 key file)",
             "usage": "hexokit plan auth [flags]",
-            "text": "Usage:\n  hexokit plan auth [flags]\n  hexokit plan auth [command]\n\nAvailable Commands:\n  clear       Remove stored Linear OAuth and Personal API key files from state home\n  login       Authenticate with Linear via OAuth 2.0 PKCE loopback browser flow\n  set         Write Linear Personal API key to the 0600 state-home fallback file\n  status      Show active Linear auth source and metadata without printing secrets\n\nFlags:\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan auth [command] --help\" for more information about a command.\n",
+            "text": "Usage:\n  hexokit plan auth [flags]\n  hexokit plan auth [command]\n\nAvailable Commands:\n  clear       Remove stored Linear credentials (one org with --account, or all stored credentials)\n  login       Authenticate with Linear via OAuth 2.0 PKCE copy-paste flow\n  set         Save a Linear Personal API key (to linear-accounts.json with --verify/--account, or 0600 linear-key offline)\n  status      Show connected Linear accounts and metadata without printing secrets\n\nFlags:\n      --account string        Filter to a connected Linear org slug\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n\nUse \"hexokit plan auth [command] --help\" for more information about a command.\n",
             "commands": [
               {
                 "name": "clear",
                 "path": "hexokit plan auth clear",
-                "short": "Remove stored Linear OAuth and Personal API key files from state home",
+                "short": "Remove stored Linear credentials (one org with --account, or all stored credentials)",
                 "usage": "hexokit plan auth clear [flags]",
-                "text": "Usage:\n  hexokit plan auth clear [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan auth clear [flags]\n\nFlags:\n      --account string      Remove only the named Linear org slug from linear-accounts.json\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
                 "name": "login",
                 "path": "hexokit plan auth login",
-                "short": "Authenticate with Linear via OAuth 2.0 PKCE loopback browser flow",
+                "short": "Authenticate with Linear via OAuth 2.0 PKCE copy-paste flow",
                 "usage": "hexokit plan auth login [flags]",
-                "text": "Usage:\n  hexokit plan auth login [flags]\n\nFlags:\n      --client-id string          Linear OAuth 2.0 application client_id (overrides LINEAR_OAUTH_CLIENT_ID and linear.oauth_client_id)\n      --json[=true|false]         Emit JSON envelope\n      --no-browser[=true|false]   Print the authorization URL without opening a browser\n      --port int                  Loopback callback port (default: ephemeral free port)\n      --redirect-uri string       Explicit loopback redirect URI for org apps with a fixed registered callback (e.g. http://127.0.0.1:18492/callback)\n      --timeout duration          Maximum time to wait for the OAuth callback (default 3m0s)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan auth login [flags]\n\nFlags:\n      --client-id string          Custom Linear OAuth 2.0 application client_id (overrides LINEAR_OAUTH_CLIENT_ID, linear.oauth_client_id, and built-in default)\n      --json[=true|false]         Emit JSON envelope\n      --no-browser[=true|false]   Print the authorization URL without opening a browser\n      --port int                  Opt-in loopback callback port for org-private loopback apps (default: use copy-paste redirect URI)\n      --redirect-uri string       Custom OAuth redirect URI (https:// copy-paste or loopback http://; overrides LINEAR_OAUTH_REDIRECT_URI, linear.oauth_redirect_uri, and https://shll.ai/oauth/linear/callback/)\n      --timeout duration          Maximum time to wait for the OAuth callback (default 3m0s)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
                 "name": "set",
                 "path": "hexokit plan auth set",
-                "short": "Write Linear Personal API key to the 0600 state-home fallback file",
+                "short": "Save a Linear Personal API key (to linear-accounts.json with --verify/--account, or 0600 linear-key offline)",
                 "usage": "hexokit plan auth set <api-key | -> [flags]",
-                "text": "Usage:\n  hexokit plan auth set <api-key | -> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan auth set <api-key | -> [flags]\n\nFlags:\n      --account string        Organization slug key for linear-accounts.json\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify key against Linear viewer API and auto-discover org_slug\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
                 "name": "status",
                 "path": "hexokit plan auth status",
-                "short": "Show active Linear auth source and metadata without printing secrets",
+                "short": "Show connected Linear accounts and metadata without printing secrets",
                 "usage": "hexokit plan auth status [flags]",
-                "text": "Usage:\n  hexokit plan auth status [flags]\n\nFlags:\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan auth status [flags]\n\nFlags:\n      --account string        Filter to a connected Linear org slug\n      --json[=true|false]     Emit JSON envelope\n      --verify[=true|false]   Verify reachability against Linear viewer API\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               }
             ]
@@ -1138,7 +1138,7 @@
             "path": "hexokit plan bind",
             "short": "Bind a HexoKit workspace (@rk_srv_plan_project) to a Linear Project",
             "usage": "hexokit plan bind <project-id-or-url> [flags]",
-            "text": "Usage:\n  hexokit plan bind <project-id-or-url> [flags]\n\nFlags:\n      --json[=true|false]       Emit JSON envelope\n  -L, --server string           Target tmux workspace server (default: current workspace)\n      --takeover[=true|false]   Transfer Linear ## Policy owner_host from another host to this host\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan bind <project-id-or-url> [flags]\n\nFlags:\n      --account string          Target connected Linear org slug\n      --json[=true|false]       Emit JSON envelope\n  -L, --server string           Target tmux workspace server (default: current workspace)\n      --takeover[=true|false]   Transfer Linear ## Policy owner_host from another host to this host\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1146,7 +1146,7 @@
             "path": "hexokit plan chart",
             "short": "Open the agent tab that works an issue through with you, or focus it",
             "usage": "hexokit plan chart <issue-key> [flags]",
-            "text": "Usage:\n  hexokit plan chart <issue-key> [flags]\n\nExamples:\n  xk plan chart SHL-105\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan chart <issue-key> [flags]\n\nExamples:\n  xk plan chart SHL-105\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1154,7 +1154,7 @@
             "path": "hexokit plan clear",
             "short": "Step through what the plan is waiting on you for, one card at a time",
             "usage": "hexokit plan clear [<project>] [flags]",
-            "text": "Usage:\n  hexokit plan clear [<project>] [flags]\n\nExamples:\n  xk plan clear\n\nFlags:\n  -L, --server string   Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan clear [<project>] [flags]\n\nExamples:\n  xk plan clear\n\nFlags:\n      --account string   Target connected Linear org slug\n  -L, --server string    Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1162,7 +1162,7 @@
             "path": "hexokit plan frontier",
             "short": "List the Human Frontier (HITLs) and AI Frontier (dispatchable now)",
             "usage": "hexokit plan frontier [<project-id-or-url>] [flags]",
-            "text": "Usage:\n  hexokit plan frontier [<project-id-or-url>] [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server for default bound plan\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan frontier [<project-id-or-url>] [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server for default bound plan\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1170,7 +1170,7 @@
             "path": "hexokit plan inbox",
             "short": "List what the plan is waiting on a human for, ranked by what it unlocks",
             "usage": "hexokit plan inbox [<project>] [flags]",
-            "text": "Usage:\n  hexokit plan inbox [<project>] [flags]\n\nExamples:\n  xk plan inbox\n  xk plan inbox --json\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan inbox [<project>] [flags]\n\nExamples:\n  xk plan inbox\n  xk plan inbox --json\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1178,7 +1178,7 @@
             "path": "hexokit plan init",
             "short": "Ensure the Linear team has Needs Input state and kind label group",
             "usage": "hexokit plan init [flags]",
-            "text": "Usage:\n  hexokit plan init [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n      --team string         Linear team key (e.g. SHL); auto-selected when only one team exists\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan init [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n      --team string         Linear team key (e.g. SHL); auto-selected when only one team exists\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1193,7 +1193,7 @@
                 "path": "hexokit plan issue block",
                 "short": "Add a `blocks` dependency edge from blocker to blocked",
                 "usage": "hexokit plan issue block <blocker-key> <blocked-key> [flags]",
-                "text": "Usage:\n  hexokit plan issue block <blocker-key> <blocked-key> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan issue block <blocker-key> <blocked-key> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
@@ -1201,7 +1201,7 @@
                 "path": "hexokit plan issue comment",
                 "short": "Post a comment on an issue",
                 "usage": "hexokit plan issue comment <issue-key> <text | -> [flags]",
-                "text": "Usage:\n  hexokit plan issue comment <issue-key> <text | -> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan issue comment <issue-key> <text | -> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
@@ -1209,7 +1209,7 @@
                 "path": "hexokit plan issue create",
                 "short": "Create a plan issue (or sub-issue) in a Linear Project",
                 "usage": "hexokit plan issue create [<project-id-or-url>] [flags]",
-                "text": "Usage:\n  hexokit plan issue create [<project-id-or-url>] [flags]\n\nFlags:\n      --desc string         Issue Markdown description\n      --json[=true|false]   Emit JSON envelope\n      --kind string         Plan kind label (build|research|prototype|decision|gate)\n      --parent string       Optional parent issue key (for multi-PR sub-issues)\n      --repo string         Target hop repo label (e.g. hexokit)\n  -L, --server string       Target tmux workspace server for default bound plan\n      --state string        Initial workflow state (default: Backlog) (default \"Backlog\")\n      --title string        Issue title (required)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan issue create [<project-id-or-url>] [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --desc string         Issue Markdown description\n      --json[=true|false]   Emit JSON envelope\n      --kind string         Plan kind label (build|research|prototype|decision|gate)\n      --parent string       Optional parent issue key (for multi-PR sub-issues)\n      --repo string         Target hop repo label (e.g. hexokit)\n  -L, --server string       Target tmux workspace server for default bound plan\n      --state string        Initial workflow state (default: Backlog) (default \"Backlog\")\n      --title string        Issue title (required)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
@@ -1217,7 +1217,7 @@
                 "path": "hexokit plan issue show",
                 "short": "Show details, edges, and ## Result for one issue",
                 "usage": "hexokit plan issue show <issue-key> [flags]",
-                "text": "Usage:\n  hexokit plan issue show <issue-key> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan issue show <issue-key> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
@@ -1225,7 +1225,7 @@
                 "path": "hexokit plan issue state",
                 "short": "Transition an issue to a Linear workflow state",
                 "usage": "hexokit plan issue state <issue-key> <state-name> [flags]",
-                "text": "Usage:\n  hexokit plan issue state <issue-key> <state-name> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan issue state <issue-key> <state-name> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               },
               {
@@ -1233,17 +1233,25 @@
                 "path": "hexokit plan issue unblock",
                 "short": "Remove a `blocks` dependency edge between two issues",
                 "usage": "hexokit plan issue unblock <blocker-key> <blocked-key> [flags]",
-                "text": "Usage:\n  hexokit plan issue unblock <blocker-key> <blocked-key> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan issue unblock <blocker-key> <blocked-key> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               }
             ]
           },
           {
+            "name": "link",
+            "path": "hexokit plan link",
+            "short": "Attach the `plan` project label to a Linear project so it appears in HexoKit",
+            "usage": "hexokit plan link <project-id-or-url> [flags]",
+            "text": "Usage:\n  hexokit plan link <project-id-or-url> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "commands": []
+          },
+          {
             "name": "list",
             "path": "hexokit plan list",
-            "short": "List accessible Linear projects and their bound HexoKit workspaces",
+            "short": "List linked HexoKit plans (bound or carrying the `plan` label) across connected orgs",
             "usage": "hexokit plan list [flags]",
-            "text": "Usage:\n  hexokit plan list [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan list [flags]\n\nFlags:\n      --account string      Filter to a connected Linear org slug\n      --all[=true|false]    List all accessible Linear projects regardless of plan label\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1258,7 +1266,7 @@
                 "path": "hexokit plan map update",
                 "short": "Append or update a decision bullet under ## Decisions So Far",
                 "usage": "hexokit plan map update [<project-id-or-url>] [flags]",
-                "text": "Usage:\n  hexokit plan map update [<project-id-or-url>] [flags]\n\nFlags:\n      --decision string     Decision issue key (e.g. SHL-4)\n      --gist string         One-line summary of the locked decision\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server for default bound plan\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+                "text": "Usage:\n  hexokit plan map update [<project-id-or-url>] [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --decision string     Decision issue key (e.g. SHL-4)\n      --gist string         One-line summary of the locked decision\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server for default bound plan\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
                 "commands": []
               }
             ]
@@ -1268,7 +1276,7 @@
             "path": "hexokit plan policy",
             "short": "Inspect or update a Linear Project's ## Policy",
             "usage": "hexokit plan policy [<project-id-or-url>] [flags]",
-            "text": "Usage:\n  hexokit plan policy [<project-id-or-url>] [flags]\n\nExamples:\n  xk plan policy\n  xk plan policy --authority deliver --merge-mode merge-auto --review-cap 5\n  xk plan policy --merge-mode integration-branch --base-branch feat/unified-op\n  xk plan policy 573761b6c268 --default-repo \"\" --owner-host \"\" --base-branch \"\"\n\nFlags:\n      --authority string      Set authority preset (explore|build|deliver)\n      --base-branch string    Set base_branch target for build worktrees and PRs (empty string clears it)\n      --default-repo string   Set default_repo label (empty string clears it)\n      --json[=true|false]     Emit JSON envelope\n      --merge-mode string     Set merge_mode preset (cherry-pick-ladder|stacked-prs|merge-auto|integration-branch|plain)\n      --owner-host string     Set owner_host for single-owner tick fencing (empty string clears it)\n      --review-cap int        Set review_cap (maximum open unreviewed PRs; >= 0)\n  -L, --server string         Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan policy [<project-id-or-url>] [flags]\n\nExamples:\n  xk plan policy\n  xk plan policy --authority deliver --merge-mode merge-auto --review-cap 5\n  xk plan policy --merge-mode integration-branch --base-branch feat/unified-op\n  xk plan policy 573761b6c268 --default-repo \"\" --owner-host \"\" --base-branch \"\"\n\nFlags:\n      --account string        Target connected Linear org slug\n      --authority string      Set authority preset (explore|build|deliver)\n      --base-branch string    Set base_branch target for build worktrees and PRs (empty string clears it)\n      --default-repo string   Set default_repo label (empty string clears it)\n      --json[=true|false]     Emit JSON envelope\n      --merge-mode string     Set merge_mode preset (cherry-pick-ladder|stacked-prs|merge-auto|integration-branch|plain)\n      --owner-host string     Set owner_host for single-owner tick fencing (empty string clears it)\n      --review-cap int        Set review_cap (maximum open unreviewed PRs; >= 0)\n  -L, --server string         Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1276,7 +1284,7 @@
             "path": "hexokit plan propose",
             "short": "Propose a new issue (strictly in Backlog) with optional parent and block edges",
             "usage": "hexokit plan propose [<project-id-or-url>] [flags]",
-            "text": "Usage:\n  hexokit plan propose [<project-id-or-url>] [flags]\n\nFlags:\n      --blocked-by strings   Issue key(s) blocking this proposed issue (repeatable)\n      --blocks strings       Issue key(s) this proposed issue blocks (repeatable)\n      --desc string          Issue Markdown description (or '-' for stdin)\n      --json[=true|false]    Emit JSON envelope\n      --kind string          Plan kind label (build|research|prototype|decision|gate)\n      --parent string        Optional parent issue key (for multi-PR sub-issues)\n      --repo string          Target hop repo label (e.g. hexokit)\n  -L, --server string        Target tmux workspace server for default bound plan\n      --title string         Issue title (required)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan propose [<project-id-or-url>] [flags]\n\nFlags:\n      --account string       Target connected Linear org slug\n      --blocked-by strings   Issue key(s) blocking this proposed issue (repeatable)\n      --blocks strings       Issue key(s) this proposed issue blocks (repeatable)\n      --desc string          Issue Markdown description (or '-' for stdin)\n      --json[=true|false]    Emit JSON envelope\n      --kind string          Plan kind label (build|research|prototype|decision|gate)\n      --parent string        Optional parent issue key (for multi-PR sub-issues)\n      --repo string          Target hop repo label (e.g. hexokit)\n  -L, --server string        Target tmux workspace server for default bound plan\n      --title string         Issue title (required)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1284,7 +1292,7 @@
             "path": "hexokit plan reject",
             "short": "Reject a gate or drop a decision with a canonical ## Result reason",
             "usage": "hexokit plan reject <issue-key> <reason | -> [flags]",
-            "text": "Usage:\n  hexokit plan reject <issue-key> <reason | -> [flags]\n\nExamples:\n  xk plan reject SHL-20 \"Scope exceeds Q1 budget\"\n  xk plan reject SHL-20 - < reason.md\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan reject <issue-key> <reason | -> [flags]\n\nExamples:\n  xk plan reject SHL-20 \"Scope exceeds Q1 budget\"\n  xk plan reject SHL-20 - < reason.md\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1292,7 +1300,7 @@
             "path": "hexokit plan result",
             "short": "Post a canonical `## Result` handoff comment on an issue",
             "usage": "hexokit plan result <issue-key> <summary | -> [flags]",
-            "text": "Usage:\n  hexokit plan result <issue-key> <summary | -> [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan result <issue-key> <summary | -> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1300,7 +1308,7 @@
             "path": "hexokit plan retry",
             "short": "Retry an escalated, drifted, or stuck AI issue by moving it back to Ready",
             "usage": "hexokit plan retry <issue-key> [flags]",
-            "text": "Usage:\n  hexokit plan retry <issue-key> [flags]\n\nExamples:\n  xk plan retry SHL-13\n  xk plan retry SHL-13 --hint \"Rebase onto origin/main first\"\n  xk plan retry SHL-13 --hint - < guidance.md\n\nFlags:\n      --hint string         Optional retry guidance comment (or '-' for stdin)\n      --json[=true|false]   Emit JSON envelope\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan retry <issue-key> [flags]\n\nExamples:\n  xk plan retry SHL-13\n  xk plan retry SHL-13 --hint \"Rebase onto origin/main first\"\n  xk plan retry SHL-13 --hint - < guidance.md\n\nFlags:\n      --account string      Target connected Linear org slug\n      --hint string         Optional retry guidance comment (or '-' for stdin)\n      --json[=true|false]   Emit JSON envelope\n      --project string      Plan's Linear project id or URL (default: the workspace's bound plan)\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1308,7 +1316,7 @@
             "path": "hexokit plan show",
             "short": "Show a Linear plan's policy and computed state-machine buckets",
             "usage": "hexokit plan show [<project-id-or-url>] [flags]",
-            "text": "Usage:\n  hexokit plan show [<project-id-or-url>] [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server for default bound plan\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan show [<project-id-or-url>] [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server for default bound plan\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1316,7 +1324,7 @@
             "path": "hexokit plan tick",
             "short": "Run one deterministic state-machine pass (reconcile -> promote -> dispatch)",
             "usage": "hexokit plan tick [<project-id-or-url>] [flags]",
-            "text": "Usage:\n  hexokit plan tick [<project-id-or-url>] [flags]\n\nFlags:\n      --dry-run[=true|false]   Preview state transitions and dispatches without mutating Linear or spawning tabs\n      --json[=true|false]      Emit JSON envelope\n      --max-workers int        Maximum concurrent AI tabs in this workspace (default 4)\n  -L, --server string          Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan tick [<project-id-or-url>] [flags]\n\nFlags:\n      --account string         Target connected Linear org slug\n      --dry-run[=true|false]   Preview state transitions and dispatches without mutating Linear or spawning tabs\n      --json[=true|false]      Emit JSON envelope\n      --max-workers int        Maximum concurrent AI tabs in this workspace (default 4)\n  -L, --server string          Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
@@ -1325,6 +1333,14 @@
             "short": "Clear @rk_srv_plan_project on the target workspace",
             "usage": "hexokit plan unbind [flags]",
             "text": "Usage:\n  hexokit plan unbind [flags]\n\nFlags:\n      --json[=true|false]   Emit JSON envelope\n  -L, --server string       Target tmux workspace server (default: current workspace)\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "commands": []
+          },
+          {
+            "name": "unlink",
+            "path": "hexokit plan unlink",
+            "short": "Remove the `plan` project label from a Linear project",
+            "usage": "hexokit plan unlink <project-id-or-url> [flags]",
+            "text": "Usage:\n  hexokit plan unlink <project-id-or-url> [flags]\n\nFlags:\n      --account string      Target connected Linear org slug\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           }
         ]
