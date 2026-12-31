@@ -1,7 +1,7 @@
 {
   "tool": "hexokit",
-  "version": "v4.0.29",
-  "captured_at": "2026-12-30T15:03:58Z",
+  "version": "v4.0.31",
+  "captured_at": "2026-12-31T15:15:09Z",
   "schema_version": 1,
   "root": {
     "name": "hexokit",
@@ -1251,7 +1251,7 @@
             "path": "hexokit plan list",
             "short": "List linked HexoKit plans (bound or carrying the `plan` label) across connected orgs",
             "usage": "hexokit plan list [flags]",
-            "text": "Usage:\n  hexokit plan list [flags]\n\nFlags:\n      --account string      Filter to a connected Linear org slug\n      --all[=true|false]    List all accessible Linear projects regardless of plan label\n      --json[=true|false]   Emit JSON envelope\n\nGlobal Flags:\n      --host string          Run on another machine over MCP by host name or HTTP(S) URL. Set RK_HOST for the daemon's bind address\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
+            "text": "Usage:\n  hexokit plan list [flags]\n\nFlags:\n      --account string      Filter to a connected Linear org slug\n      --all[=true|false]    List all accessible Linear projects regardless of plan label\n      --host string         Filter by execution owner_host or local binding (self, unassigned/none, or host name)\n      --json[=true|false]   Emit JSON envelope\n      --lead string         Filter by Linear Project lead (substring on name/display_name/email, or unassigned/none)\n      --mine[=true|false]   Filter to plans whose Linear Project lead is the authenticated user\n\nGlobal Flags:\n  -q, --quiet[=true|false]   Suppress progress/decoration/chatter (data and errors still print)\n",
             "commands": []
           },
           {
