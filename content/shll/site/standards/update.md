@@ -4,7 +4,7 @@ How every CLI in the [HexoKit toolkit](https://hexokit.com/toolkit/) upgrades it
 
 This page is the **producer-facing standard**: what your tool's `update` and GitHub Releases must provide. The consumer side — `shll update`'s parallel probe/download pool, managed `tmux >= 3.8`, legacy Homebrew cleanup, and post-upgrade release digest — is shll's job.
 
-Scope is the **seven direct CLI roster tools** — `hexokit`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop` (plus `rk-desktop`, delegated through `rk desktop update`, and `shll` itself).
+Scope is the **seven direct CLI roster tools** — `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `hexokit` (plus `hexokit-desktop`, delegated through `hexokit desktop update`, and `shll` itself).
 
 This standard implements principle №7 of the [toolkit CLI principles](principles.md) (compose, don't reinvent — `<tool> update` delegates up to `shll update <tool>`), principle №6 (stateless, atomic swap — a failed download or checksum mismatch leaves the previous version intact), and principle №1 tightened to prompt-free execution.
 

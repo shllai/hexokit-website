@@ -17,7 +17,7 @@ Policy A binds all toolkit binaries and any transition Homebrew formulas. Policy
   - `gridd` — headless Grid server (`bin/grid` + `bin/gridd` + `code-bridge/`, failing closed on legacy `grid`-only archives, plus live-safe managed `gmux`/`gmuxd`; no `tmux` or `grid-desktop`). `shll uninstall gridd` removes `bin/gridd`, retains `bin/grid`, and removes `gmux` only when no unrelated whole-suite tool requires it.
   - `grid-desktop` — packaged `Grid.app` (macOS) or `grid-desktop.AppImage` (Linux, skipped cleanly on headless Linux under `grid --all`) without local `grid`, `gridd`, `gmux`, or `tmux`.
   - `grid --all` — full Grid workstation (`grid` + `gridd` + `gmux` + `grid-desktop`, excluding `tmux` and unrelated toolkit tools). `--all` is restricted to `grid` alone (exit `2` otherwise).
-- **Headless Linux `rk-desktop` skip:** `rk-desktop` delegates to `rk desktop install` / `rk desktop update`. On Linux hosts without a graphical display (`requires a graphical display on Linux`), `shll` skips `rk-desktop` cleanly with a note instead of failing.
+- **Headless Linux `hexokit-desktop` skip:** `hexokit-desktop` delegates to `hexokit desktop install` / `hexokit desktop update`. On Linux hosts without a graphical display (`requires a graphical display on Linux`), `shll` skips `hexokit-desktop` cleanly with a note instead of failing.
 - **Legacy Homebrew cleanup:** when `brew` is on `PATH` and legacy `sahil87/tap/<tool>` formulas are installed, `shll update` cleans them up best-effort (`brew uninstall --ignore-dependencies`) after installing the direct binaries so old `/opt/homebrew/bin` or `/home/linuxbrew/.linuxbrew/bin` symlinks never shadow `shll/bin`.
 
 ## Formula dependencies (Policy A, Homebrew transition)

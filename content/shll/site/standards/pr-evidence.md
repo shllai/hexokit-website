@@ -4,7 +4,7 @@ How every repo in the [HexoKit toolkit](https://hexokit.com/toolkit/) shows a re
 
 This page is the **producer-facing standard**: what the PR body must carry, how the evidence is produced, and the `just demo` recipe interface each repo exposes. It exists because two repos (`gig`, `hexokit`) independently wrote near-identical evidence rules into their constitutions. Lifting the shared contract here leaves each repo with only its own tools and surfaces.
 
-Scope is **repo**. The obligations are met by the repo's files (the `just demo` recipe, committed demo inputs, the gitignored `.demo/` directory) and by its pull requests. Nothing ships in the binary. It binds every toolkit repo: `shll`, `hop`, `wt`, `tu`, `idea`, `hexokit`, `fab-kit`, and `gig`.
+Scope is **repo**. The obligations are met by the repo's files (the `just demo` recipe, committed demo inputs, the gitignored `.demo/` directory) and by its pull requests. Nothing ships in the binary. It binds every toolkit repo: `shll`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, and `hexokit`.
 
 This is a review-process contract, not a runtime one, so it implements none of the [toolkit CLI principles](principles.md) directly. It is how a change to any principle's surface (stdout and stderr, help, exit codes, a UI) is shown to the person reviewing it.
 
@@ -107,7 +107,7 @@ The evidence obligations bind every toolkit repo's pull requests from publicatio
 - **`gig` is the reference implementation** for text and recordings. `just demo <name> [--before [<ref>]]` runs committed demo inputs on a rig with a temporary `HOME` and fake agent CLIs, writes to a gitignored `.demo/`, and prints the PR block plus an attach line when it records.
 - **`hexokit`'s `just demo`** records its web and desktop-shell surfaces with `--before [<ref>]`, writes to a gitignored `.demo/`, and prints the PR block and a single attach line. Pending: the move from its `No recording:` label to `No evidence:`, and transcript evidence for `rk` CLI output changes.
 - **`shll`'s `just demo`** runs committed `docs/demos/<name>.demo` command lists under `env -i` with a temporary `HOME` and fake `brew` and roster-tool executables. It supports `--before [<ref>]`, writes text transcripts to a gitignored `.demo/`, and prints the PR block without an attachment command.
-- **`hop`, `wt`, `tu`, `idea`, `fab-kit`** still produce evidence by hand under the rules above while awaiting a `just demo` recipe.
+- **`fab-kit`, `wt`, `idea`, `tu`, `hop`** still produce evidence by hand under the rules above while awaiting a `just demo` recipe.
 
 ## Verifying conformance
 

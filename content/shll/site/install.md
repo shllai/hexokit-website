@@ -69,9 +69,9 @@ The bootstrap records trust explicitly for Homebrew's third-party formula checks
 shll install
 ```
 
-Iterates the hardcoded roster — `hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop` — plus managed custom `shllai/tmux` and managed `shllai/gmux` (`gmux` + `gmuxd`), downloading SHA256-verified GitHub Release archives into `${XDG_DATA_HOME:-$HOME/.local/share}/shll/` (`SHLL_HOME` override) with zero Homebrew or `sudo` required. `grid`, `gmux`, and `gmuxd` are provisioned even on existing installs without touching stable `hexokit`, `tmux`, or prior legacy installs. Already-installed tools are skipped silently. It is **idempotent** — safe to re-run; a second run picks up only tools added since the first.
+Iterates the hardcoded roster — `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `grid`, `hexokit`, `hexokit-desktop` — plus `hexokit-tmux` (the custom `shllai/tmux` build) and managed `shllai/gmux` (`gmux` + `gmuxd`), downloading SHA256-verified GitHub Release archives into `${XDG_DATA_HOME:-$HOME/.local/share}/shll/` (`SHLL_HOME` override) with zero Homebrew or `sudo` required. `grid`, `gmux`, and `gmuxd` are provisioned even on existing installs without touching stable `hexokit`, `tmux`, or prior legacy installs. Already-installed tools are skipped silently. It is **idempotent** — safe to re-run; a second run picks up only tools added since the first.
 
-`shll install` delegates the HexoKit desktop app to `rk desktop install` after the Homebrew installs. It checks that `rk` is available and that the platform supports the desktop app. If either check fails, it prints a skip note.
+`shll install` delegates the HexoKit desktop app to `hexokit desktop install` after the Homebrew installs. It checks that `hexokit` is available and that the platform supports the desktop app. If either check fails, it prints a skip note.
 
 This is Homebrew's recommended **per-formula** trust granularity for third-party taps — shll knows its exact roster, so it trusts only what it actually manages (not the whole tap).
 
@@ -164,19 +164,19 @@ eval "$(shll shell-init zsh)"   # in ~/.zshrc
 eval "$(shll shell-init bash)"  # in ~/.bashrc
 ```
 
-The output is the concatenation, in roster order (`hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`), of every installed shll tool's own `shell-init`. What each tool contributes:
+The output is the concatenation, in roster order (`fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `grid`, `hexokit`, `hexokit-desktop`), of every installed shll tool's own `shell-init`. What each tool contributes:
 
 | Tool | What it adds to your shell |
 |------|----------------------------|
-| `hexokit` | completion; keeps the tmux guard shim (`~/.local/share/rk/shims`) first on `PATH` |
-| `rk-desktop` | — (no shell integration; the desktop app) |
-| `grid` | — (no shell integration) |
 | `fab-kit` | completion |
 | `gig` | — (no shell integration) |
 | `wt`  | `wt` shell function wrapper (so the "Open here" menu option can `cd` your shell), completion |
 | `idea` | completion |
 | `tu`  | completion |
 | `hop` | `hop` shell function (bare-name `cd`, verb dispatch, tool-form), `h` / `hi` aliases, completion |
+| `grid` | — (no shell integration) |
+| `hexokit` | completion; keeps the tmux guard shim (`~/.local/share/rk/shims`) first on `PATH` |
+| `hexokit-desktop` | — (no shell integration; the desktop app) |
 
 `hop` and `wt` are the only tools that ship *shell functions* — those need eval-time installation because a function defined inside a binary can't escape into the parent shell. `hexokit` also moves the tmux guard shim to the front of `PATH`, which must happen at startup, after any `brew shellenv` prepend. Everything else is completion, sourced lazily on tab. The output is always eval-safe: a tool that isn't installed is silently omitted, and a tool whose `shell-init` errors has its output dropped (the error goes to stderr only) — so a broken sub-tool never corrupts your shell. See [Composing shell-init](workflows.md#composing-shell-init) for the composition mechanics.
 

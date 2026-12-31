@@ -1,4 +1,4 @@
-One command to install, update, and shell-wire every tool in the [HexoKit toolkit](https://hexokit.com/toolkit/) (`hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, plus managed `tmux` and `gmux`). `shll` doesn't replace the per-tool CLIs — it composes them.
+One command to install, update, and shell-wire every tool in the [HexoKit toolkit](https://hexokit.com/toolkit/) (`fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `grid`, `hexokit`, `hexokit-desktop`, plus managed `hexokit-tmux` and `gmux`). `shll` doesn't replace the per-tool CLIs — it composes them.
 
 ## Install
 
@@ -9,7 +9,7 @@ curl -fsSL https://shll.ai/install | sh          # install the whole toolkit, th
 exec $SHELL                                      # reload so the shell integration takes effect
 ```
 
-The installer sets up shll and the full roster (`hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`) plus managed `tmux` and `gmux` (`gmux` + `gmuxd`). The desktop app is installed where supported.
+The installer sets up shll and the full roster (`fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `grid`, `hexokit`, `hexokit-desktop`) plus managed `hexokit-tmux` and `gmux` (`gmux` + `gmuxd`). The desktop app is installed where supported.
 
 The script preflights what the install needs — git (the Xcode Command Line Tools on macOS), curl, and on macOS tmux — and reports every problem at once with its fix command. On Linux without Homebrew it also checks Homebrew's prerequisites and sudo: on Debian/Ubuntu it installs missing prerequisites itself when sudo is passwordless (otherwise it prints one `sudo apt-get install -y …` line), and since Homebrew's headless installer can't prompt for a sudo password, it stops before Homebrew unless sudo is passwordless or `/home/linuxbrew/.linuxbrew` already exists and is yours — printing the exact commands for either way out. On minimal Ubuntu/Debian images (which ship without curl), run `sudo apt-get install -y curl` first. When Homebrew is absent the script bootstraps it headlessly (official installer, `NONINTERACTIVE=1`) and writes the brew `shellenv` line into your shell startup file (`~/.zshenv` for zsh on Linux, `~/.zprofile` on macOS, `~/.bashrc` / `~/.bash_profile` for bash), above any shll or rk tmux-guard block, so brew and shll resolve in every new shell; an existing Homebrew is used as-is (≥ 6.0.4 required — on 6.0.0–6.0.3, run `brew update` first). It's idempotent — safe to re-run, and a no-op for anything already installed.
 
@@ -22,7 +22,7 @@ Everything else — the manual brew bootstrap, from-source builds, shell-wiring 
 ## Why shll?
 
 - **One-shot install** — `shll install` records per-formula Homebrew trust and then runs `brew install sahil87/tap/<formula>` for every roster tool you don't already have. Idempotent and safe to re-run.
-- **One-line shell integration** — `shll setup shell` appends a single eval line to your rc file that wires up `hexokit`, `wt`, `tu`, `hop`, and any future toolkit shell-init in one block. No more managing four eval lines.
+- **One-line shell integration** — `shll setup shell` appends a single eval line to your rc file that wires up `wt`, `tu`, `hop`, `hexokit`, and any future toolkit shell-init in one block. No more managing four eval lines.
 - **One update for everything** — `shll update` refreshes Homebrew metadata, upgrades brew-managed shll, installs missing roster tools, and upgrades the tools you already had.
 - **Paste-friendly version dump** — `shll version` prints one row per tool, ideal for bug reports.
 - **At-a-glance roster** — `shll list` shows every managed tool with its install status, a one-line description, and its repo (plus `--json` for scripting).
@@ -42,7 +42,7 @@ shll install --no-agent-setup  # skip the automatic agent-harness wiring
 shll install --dry-run       # preview the brew install plan, change nothing
 ```
 
-Iterates the roster (`hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`) and provisions custom `shllai/tmux` and managed `shllai/gmux` (`gmux` + `gmuxd`) unconditionally alongside direct GitHub Release downloads (`grid` and `gmux` are provisioned even on existing installs). Already-installed tools are skipped silently. `rk-desktop` delegates to `rk desktop install` (skipped with a note when `rk` is missing or the platform is unsupported). Use `shll update` to repair the roster and upgrade installed tools in one run.
+Iterates the roster (`fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `grid`, `hexokit`, `hexokit-desktop`) and provisions `hexokit-tmux` (the custom `shllai/tmux` build) and managed `shllai/gmux` (`gmux` + `gmuxd`) unconditionally alongside direct GitHub Release downloads (`grid` and `gmux` are provisioned even on existing installs). Already-installed tools are skipped silently. `hexokit-desktop` delegates to `hexokit desktop install` (skipped with a note when `hexokit` is missing or the platform is unsupported). Use `shll update` to repair the roster and upgrade installed tools in one run.
 
 After the install outcome, `shll install` wires the machine automatically. It runs the equivalent of [`shll setup shell`](#shll-setup-shell--wire-the-rc-file-recommended) (appends the `eval "$(shll shell-init <shell>)"` block to your rc file — sentinel-managed and idempotent, so re-runs are no-ops), then [`shll setup agent --yes`](#shll-setup-agent--wire-agent-harnesses) (places the `shll-toolkit` agent skill and delegates HexoKit's dashboard hooks, forwarding `--yes` so hexokit's hook prompt can't hang an unattended run). Both steps are best-effort: a failure warns and prints that step's manual nudge, and never changes the install's exit code. Neither runs under `--dry-run`. Opt out with `--no-shell-setup` and/or `--no-agent-setup`; after a fresh wire, restart your shell or run `exec $SHELL`.
 
@@ -56,7 +56,7 @@ Each install prints a `[N/M]` progress header, and a timing summary tail closes 
 
 `shll uninstall` removes the installed Homebrew formulas for the toolkit, including shll itself, in one command. It shows a removal plan and asks for confirmation. Use `--dry-run` to preview or `--yes` to confirm in a script.
 
-Quit the separately managed desktop app before removing it. On Linux, run `rk desktop uninstall` before removing the suite. On macOS, move `HexoKit.app` to the Trash.
+Quit the separately managed desktop app before removing it. On Linux, run `hexokit desktop uninstall` before removing the suite. On macOS, move `HexoKit.app` to the Trash.
 
 ### `shll update` — upgrade everything
 
@@ -67,7 +67,7 @@ shll update hop wt           # install or upgrade only hop and wt
 shll update --dry-run        # preview installs and upgrades
 ```
 
-Runs `brew update --quiet` once. For a Homebrew-managed shll, it establishes trust for shll before reading the refreshed formula, trusts any untrusted tap dependencies, then runs `brew upgrade sahil87/tap/shll`. It rechecks missing tools after the self-upgrade and installs anything still absent, recording per-formula trust where supported. For rk-desktop it runs `rk desktop install` when the platform and prerequisite checks pass, or prints a skip note.
+Runs `brew update --quiet` once. For a Homebrew-managed shll, it establishes trust for shll before reading the refreshed formula, trusts any untrusted tap dependencies, then runs `brew upgrade sahil87/tap/shll`. It rechecks missing tools after the self-upgrade and installs anything still absent, recording per-formula trust where supported. For hexokit-desktop it runs `hexokit desktop install` when the platform and prerequisite checks pass, or prints a skip note.
 
 Tools present at the start are upgraded through their **own `update` subcommands**, so post-upgrade steps such as HexoKit's daemon restart still run. shll forwards `--skip-brew-update` when the tool advertises it and uses `brew upgrade` for a Homebrew tool with no `update` subcommand. After a tool fails, shll continues with the remaining steps. Brew and per-tool progress stream to the terminal. After 30 seconds of silence, shll prints a still-waiting line to stderr and backs off between repeats.
 
@@ -75,7 +75,7 @@ When agent skills were previously placed via [`shll setup agent`](#shll-setup-ag
 
 > **Renamed formula.** HexoKit's formula was `rk`, then `run-kit`, and is now `hexokit`. The tap's `formula_renames.json` migrates an old keg to `hexokit` on the next `brew update` / `brew upgrade`, so shll carries no migration path of its own: it manages `sahil87/tap/hexokit`, accepts `rk` and `run-kit` as target aliases, and — when `hexokit` isn't on `PATH` — probes the old binary names so `shll list`/`version`/`doctor` still report the install.
 
-Pass one or more names to install or upgrade just those tools. Valid targets are `shll`, `hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, and `gmux`. The legacy aliases `rk` and `run-kit` select `hexokit`. Use `--dry-run` to preview the self-upgrade, installs, and updates in run order with read-only probes.
+Pass one or more names to install or upgrade just those tools. Valid targets are `shll`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `gmux`, `grid`, `gridd`, `grid-desktop`, `hexokit`, and `hexokit-desktop`. The legacy aliases `rk` and `run-kit` select `hexokit`. Use `--dry-run` to preview the self-upgrade, installs, and updates in run order with read-only probes.
 
 Each action gets a `[N/M]` progress header. The summary reports successes, failures, and elapsed time. The **What changed** digest lists recorded version changes with release notes and reports freshly installed tools with their versions.
 
@@ -147,18 +147,18 @@ eval "$(shll shell-init zsh)"   # in ~/.zshrc
 eval "$(shll shell-init bash)"  # in ~/.bashrc
 ```
 
-The output is the concatenation (in roster order — `hexokit`, `rk-desktop`, `grid`, `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`) of every installed shll tool's own shell-init, with a `# ── <tool> ──` comment separator before each block. What each roster tool is for, and what it adds to your shell:
+The output is the concatenation (in roster order — `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `grid`, `hexokit`, `hexokit-desktop`) of every installed shll tool's own shell-init, with a `# ── <tool> ──` comment separator before each block. What each roster tool is for, and what it adds to your shell:
 
 | Tool | What it's for | What it adds to your shell |
 |------|---------------|----------------------------|
+| `fab-kit` | `fab` — spec-driven change workflow (this repo's own pipeline) | completion |
+| `gig` | agent CLI roster — which agent CLI, model and effort plays each role, and how to start it | — (no shell integration) |
 | `wt`  | git worktree manager — create, switch, and clean up worktrees | `wt` shell function wrapper (so the "Open here" menu option can `cd` your shell), completion |
 | `idea` | worktree-aware idea / backlog capture from the terminal (markdown-first) | completion |
 | `tu`  | AI coding-assistant cost/usage tracker (Claude Code, Codex, OpenCode) | completion |
-| `hexokit`  | web-based tmux orchestration for parallel agent workspaces (formerly `rk`, then `run-kit`; `rk` stays as the short command) | completion; keeps the tmux guard shim (`~/.local/share/rk/shims`) first on `PATH` |
-| `grid` | mixed-surface workspace dashboard on `gmux` (installed side-by-side with `hexokit`) | — (no shell integration) |
 | `hop` | fast directory navigation / bookmarks (`cd` on steroids) | `hop` shell function (bare-name `cd`, verb dispatch, tool-form), `h` / `hi` aliases, completion |
-| `fab-kit` | `fab` — spec-driven change workflow (this repo's own pipeline) | completion |
-| `gig` | agent CLI roster — which agent CLI, model and effort plays each role, and how to start it | — (no shell integration) |
+| `grid` | mixed-surface workspace dashboard on `gmux` (installed side-by-side with `hexokit`) | — (no shell integration) |
+| `hexokit`  | web-based tmux orchestration for parallel agent workspaces (formerly `rk`, then `run-kit`; `rk` stays as the short command) | completion; keeps the tmux guard shim (`~/.local/share/rk/shims`) first on `PATH` |
 
 `hop` and `wt` are the only tools that ship *shell functions* — those need eval-time installation because a function defined inside the binary can't escape into the parent shell. `hexokit` also moves the tmux guard shim to the front of `PATH`, which must happen at startup, after any `brew shellenv` prepend. Everything else is completion, which the shell sources lazily on tab. The output is eval-safe: a tool that isn't installed is silently omitted, and a tool whose shell-init errors has its output dropped (the error goes to stderr only). Per-tool `<tool> shell-init <shell>` continues to work standalone if you'd rather wire them up individually.
 
@@ -166,28 +166,35 @@ The output is the concatenation (in roster order — `hexokit`, `rk-desktop`, `g
 
 ```sh
 $ shll version
-shll     v0.0.5
-wt       v0.0.5
-idea     v0.0.2
-tu       v0.4.13
-hexokit  v1.5.3
-hop      v0.1.5
-fab-kit  v1.9.4
+shll             v0.0.5
+fab-kit          v1.9.4
+gig              v0.2.0
+wt               v0.0.5
+idea             v0.0.2
+tu               v0.4.13
+hop              v0.1.5
+hexokit-tmux     3.8a-hk8
+gmux             v0.1.4
+grid             v0.1.0
+gridd            not installed
+grid-desktop     not installed
+hexokit          v1.5.3
+hexokit-desktop  not installed
 ```
 
-One row for `shll` itself, each roster tool in roster order (including `grid`), and managed `gmux`. Uninstalled tools render as `not installed`. Each tool's `--version` call has a 2-second timeout, so one hung tool can't block the dump — a timeout also shows as `not installed`. Drop the whole block into a bug report.
+One row for `shll` itself, then `fab-kit`, `gig`, `wt`, `idea`, `tu`, `hop`, `hexokit-tmux`, `gmux`, `grid`, `gridd`, `grid-desktop`, `hexokit`, and `hexokit-desktop`. Uninstalled tools render as `not installed`; `hexokit-tmux` reports only shll's own tmux build, never a system tmux. Each tool's `--version` call has a 2-second timeout, so one hung tool can't block the dump — a timeout also shows as `not installed`. Drop the whole block into a bug report.
 
 ### `shll list` — the toolkit roster
 
 ```sh
 $ shll list
 ok  shll     the manager for the HexoKit toolkit                                                                                                    https://github.com/shllai/shll-cli
+ok  fab-kit  Spec-driven workspace & workflow toolkit (the `fab` CLI)                                                                            https://github.com/shllai/fab-kit
 ok  wt       Git worktree management — create, list, open, delete worktrees                                                                      https://github.com/shllai/wt
 ok  idea     Backlog idea management from the terminal                                                                                           https://github.com/shllai/idea
 ok  tu       Token-usage tracker for AI coding tools (Claude Code, Codex, OpenCode)                                                              https://github.com/shllai/tu
-ok  hexokit  HexoKit — tmux session manager with a web UI; can display web pages/HTML to the user, push notifications, and run VS Code palette commands in its code editor via `rk code exec` (rk stays as an alias)  https://github.com/shllai/hexokit
 ok  hop      Fast directory/project jumping across worktrees                                                                                     https://github.com/shllai/hop
-ok  fab-kit  Spec-driven workspace & workflow toolkit (the `fab` CLI)                                                                            https://github.com/shllai/fab-kit
+ok  hexokit  HexoKit — tmux session manager with a web UI; can display web pages/HTML to the user, push notifications, and run VS Code palette commands in its code editor via `rk code exec` (rk stays as an alias)  https://github.com/shllai/hexokit
 ```
 
 `shll` leads, then one row per managed tool in roster order: an install-status marker (`ok` / `--`, or a green `✓` / red `✗` on a terminal), the name, a one-line description, and the source-repo URL. The leading `shll` row is the manager itself — it's surfaced so the toolkit reads as one family with `shll` as its manager-member (the same shll-first ordering `shll version` and `shll update` already use). Install status reuses the same PATH probe as `shll version` (it's install-mechanism agnostic, not a Homebrew check); a missing tool is shown as missing, never an error, so `shll list` always exits 0.
@@ -203,15 +210,15 @@ shll list --json    # JSON array, no color — pipe into jq
 ```sh
 $ shll doctor
 shll     OK  v0.0.16
+fab-kit  OK  v2.1.1
 wt       OK  v0.0.16  wired
 idea     OK  v0.0.7
 tu       OK  v0.4.17  wired
-hexokit  OK  v2.2.3
 hop      OK  v0.1.16  wired
-fab-kit  OK  v2.1.1
+hexokit  OK  v2.2.3
 ```
 
-`shll` leads with its own row (it's the running binary; version from the build, no wiring or trust check — but it does verify any agent skill placed by [`shll setup agent`](#shll-setup-agent--wire-agent-harnesses): a placement whose content is stale, typically from an older shll, is `WARN` with a refresh pointer; no placement means no check). Then for every roster tool `doctor` checks that (1) the binary is on `PATH`, (2) it reports a version (so a half-installed or stale brew link is caught), (3) its Homebrew formula is **trusted** (so a future `brew upgrade` won't be refused on Homebrew 6.0+), and (4) — for the tools that ship shell integration (`hexokit`, `wt`, `tu`, `hop`) — shll's composed eval block is present in your rc file. Each tool gets one line with an `OK` / `WARN` / `FAIL` marker, and every non-OK line carries an actionable suggestion (e.g. `run 'shll install'` for a missing Homebrew-managed tool; `formula not trusted — run 'shll install' …`; or `not wired — run 'shll setup shell' then 'exec $SHELL'`). The `shll` row can at worst `WARN`, so it never affects the exit code.
+`shll` leads with its own row (it's the running binary; version from the build, no wiring or trust check — but it does verify any agent skill placed by [`shll setup agent`](#shll-setup-agent--wire-agent-harnesses): a placement whose content is stale, typically from an older shll, is `WARN` with a refresh pointer; no placement means no check). Then for every roster tool `doctor` checks that (1) the binary is on `PATH`, (2) it reports a version (so a half-installed or stale brew link is caught), (3) its Homebrew formula is **trusted** (so a future `brew upgrade` won't be refused on Homebrew 6.0+), and (4) — for the tools that ship shell integration (`wt`, `tu`, `hop`, `hexokit`) — shll's composed eval block is present in your rc file. Each tool gets one line with an `OK` / `WARN` / `FAIL` marker, and every non-OK line carries an actionable suggestion (e.g. `run 'shll install'` for a missing Homebrew-managed tool; `formula not trusted — run 'shll install' …`; or `not wired — run 'shll setup shell' then 'exec $SHELL'`). The `shll` row can at worst `WARN`, so it never affects the exit code.
 
 A missing or non-running binary is `FAIL`; an installed-but-untrusted or installed-but-unwired tool is `WARN` (it still works when invoked directly — but an untrusted tool's next upgrade will be refused). The trust sub-check queries `brew trust --json=v1` read-only (it never reads `~/.homebrew/trust.json` directly) and is skipped silently when your Homebrew is too old to ship `brew trust`. `doctor` is strictly **read-only** — it never installs, upgrades, trusts, or edits your rc file — and it **exits non-zero if any tool is FAIL**, so it's scriptable in CI. Pass `--json` for a machine-readable array (one object per tool) under the same checks and exit contract.
 

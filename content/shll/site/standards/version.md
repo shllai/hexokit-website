@@ -4,7 +4,7 @@ How every binary in the [HexoKit toolkit](https://hexokit.com/toolkit/) reports 
 
 This page is the **producer-facing standard**: what your `--version` must emit. The consumer side — `shll version`'s aligned table, `shll doctor`'s health check, and the shared install probe — is shll's job and lives in its own memory. A tool author's entire obligation is keeping `--version` conformant to this page.
 
-Scope is **all seven binaries** — the six roster tools (`wt`, `idea`, `tu`, `hexokit`, `hop`, `fab-kit`) **and `shll` itself**. Unlike `update` and `shell-init`, shll is a producer here too: `shll version` prints its own row — read from the version string linked into the binary at build time (via `-ldflags`) and run through the exact same first-line parse this page requires of everyone else — so shll holds itself to the shape it enforces on the tools it probes.
+Scope is **all seven binaries** — the six roster tools (`fab-kit`, `wt`, `idea`, `tu`, `hop`, `hexokit`) **and `shll` itself**. Unlike `update` and `shell-init`, shll is a producer here too: `shll version` prints its own row — read from the version string linked into the binary at build time (via `-ldflags`) and run through the exact same first-line parse this page requires of everyone else — so shll holds itself to the shape it enforces on the tools it probes.
 
 This standard implements principle №4 of the [toolkit CLI principles](principles.md) (fail fast with actionable errors — an unparseable or slow `--version` makes a healthy tool read as broken or absent), and its stdout discipline serves principle №2 (stdout is data).
 
